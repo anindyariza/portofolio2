@@ -2,8 +2,6 @@
 // agar tetap berjalan saat di-deploy di subfolder (mis. GitHub Pages).
 const asset = (filename) => `${import.meta.env.BASE_URL}assets/${filename}`;
 
-// TODO: Ganti seluruh URL placeholder Unsplash dan videoUrl null dengan aset asli Anda.
-
 export const NAV_LINKS = [
   { label: 'Tentang', href: '#tentang' },
   { label: 'Latar Belakang', href: '#latar-belakang' },
@@ -41,20 +39,20 @@ export const BACKGROUND_DATA = {
     'Saya memiliki latar belakang sekolah di SMAN 2 Berau. Di situ, saya mengembangkan skill fotografi dan videografi saya hingga lebih baik.',
   collageImages: [
     {
-      id: 'school-corridor',
-      src: 'https://images.unsplash.com/photo-1501979376754-2ff867a4f659?auto=format&fit=crop&w=1000&q=80',
-      alt: 'Placeholder foto suasana koridor sekolah',
+      id: 'latar-belakang-1',
+      src: asset('lb1.jpg'),
+      alt: 'Dua siswi SMAN 2 Berau berdiskusi di koridor sekolah',
       caption: 'Dokumentasi lingkungan sekolah',
-      width: 1000,
-      height: 1250,
+      width: 1400,
+      height: 1050,
     },
     {
-      id: 'cave-exploration',
-      src: 'https://images.unsplash.com/photo-1754237495556-db3fb7268590?auto=format&fit=crop&w=1000&q=80',
-      alt: 'Placeholder foto pemandangan gua alam dengan cahaya alami',
+      id: 'latar-belakang-2',
+      src: asset('lb2.jpg'),
+      alt: 'Eksplorasi visual gua alami dengan pencahayaan dari celah cahaya',
       caption: 'Eksplorasi visual alam & gua',
-      width: 1000,
-      height: 750,
+      width: 1400,
+      height: 1050,
     },
   ],
   education: [
@@ -107,11 +105,11 @@ export const PHOTOGRAPHY_WORKS = [
     category: 'Portrait & Arsitektur',
     description:
       'Komposisi minimalis yang memadukan subjek candid di depan fasad bangunan putih dengan permainan garis dan cahaya natural.',
-    // Placeholder Unsplash untuk fasad bangunan putih minimalis
-    src: 'https://images.unsplash.com/photo-1553031775-0aaee2273970?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Placeholder karya foto architectural dan candid portrait di fasad bangunan putih minimalis',
-    width: 1200,
-    height: 1500,
+    // Foto galeri 1: public/assets/fg1.jpg
+    src: asset('fg1.jpg'),
+    alt: 'Karya fotografi architectural dan candid portrait dua siswi di depan fasad bangunan putih',
+    width: 1600,
+    height: 1200,
     aspectClass: 'aspect-[4/5]',
   },
   {
@@ -120,10 +118,11 @@ export const PHOTOGRAPHY_WORKS = [
     category: 'Alam & Golden Hour',
     description:
       'Siluet pepohonan tinggi di kawasan hutan saat cahaya keemasan matahari menembus kanopi.',
-    src: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Placeholder karya foto siluet pepohonan hutan saat cahaya matahari terbit atau terbenam',
+    // Foto galeri 2: public/assets/fg2.jpg
+    src: asset('fg2.jpg'),
+    alt: 'Karya fotografi siluet pepohonan tinggi saat matahari terbit atau terbenam',
     width: 1200,
-    height: 1600,
+    height: 2133,
     aspectClass: 'aspect-[3/4]',
   },
   {
@@ -131,11 +130,12 @@ export const PHOTOGRAPHY_WORKS = [
     title: 'Landscape / Nature Spot',
     category: 'Lanskap Berau',
     description:
-      'Dermaga kecil di tepi perairan danau jernih yang dikelilingi vegetasi hutan lebat (Labuan Cermin / Berau).',
-    src: 'https://images.unsplash.com/photo-1768431508072-4b3bd3328dee?auto=format&fit=crop&w=1400&q=80',
-    alt: 'Placeholder karya foto dermaga kecil di danau jernih yang dikelilingi hutan lebat',
-    width: 1400,
-    height: 933,
+      'Dermaga kayu di tepi perairan danau jernih yang dikelilingi vegetasi hutan lebat (Labuan Cermin / Berau).',
+    // Foto galeri 3: public/assets/fg3.jpg
+    src: asset('fg3.jpg'),
+    alt: 'Karya fotografi dermaga kayu di danau jernih yang dikelilingi hutan lebat',
+    width: 1600,
+    height: 1200,
     aspectClass: 'aspect-[3/2]',
   },
   {
@@ -143,11 +143,12 @@ export const PHOTOGRAPHY_WORKS = [
     title: 'Human Interest & Water',
     category: 'Human Interest',
     description:
-      'Perahu kayu kecil membelah perairan tenang dengan pantulan cahaya keemasan senja.',
-    src: 'https://images.unsplash.com/photo-1539420882751-f10ace23f160?auto=format&fit=crop&w=1400&q=80',
-    alt: 'Placeholder karya foto perahu kayu di perairan tenang dengan pantulan cahaya keemasan',
-    width: 1400,
-    height: 980,
+      'Perahu kayu kecil di perairan tenang dengan pantulan cahaya keemasan senja.',
+    // Foto galeri 4: public/assets/fg4.jpg
+    src: asset('fg4.jpg'),
+    alt: 'Karya fotografi perahu kayu di perairan tenang dengan pantulan cahaya keemasan senja',
+    width: 1600,
+    height: 1200,
     aspectClass: 'aspect-[10/7]',
   },
 ];
@@ -160,12 +161,10 @@ export const VIDEOGRAPHY_WORKS = [
     thumbnailCaption: 'Jerat Maya: Penghargaan & Visual Poster',
     description:
       'Proyek videografi bertema kesadaran digital dengan visual piala penghargaan emas berlatar biru.',
-    thumbnailSrc:
-      'https://images.unsplash.com/photo-1518117940395-1ac64e773a75?auto=format&fit=crop&w=1200&q=80',
-    thumbnailAlt: 'Placeholder thumbnail video Jerat Maya menampilkan piala penghargaan',
-    accentTint: 'from-[#0F274A]/85 via-[#132F5B]/60 to-[#141414]/90',
-    // TODO: Isi dengan tautan YouTube / Google Drive video asli Jerat Maya
-    videoUrl: null,
+    // Video lokal: public/assets/jerat_maya.mp4
+    videoSrc: asset('jerat_maya.mp4'),
+    thumbnailAlt: 'Pratinjau video Jerat Maya',
+    accentTint: 'from-[#0F274A]/70 via-[#132F5B]/40 to-[#141414]/85',
   },
   {
     id: 'museum-batubara',
@@ -174,23 +173,20 @@ export const VIDEOGRAPHY_WORKS = [
     thumbnailCaption: 'KOTA TUA - Museum Batu Bara Teluk Bayur',
     description:
       'Dokumentasi visual cagar budaya dan arsitektur bersejarah Museum Batu Bara Teluk Bayur.',
-    thumbnailSrc:
-      'https://images.unsplash.com/photo-1770345742900-63aa2c6d3e18?auto=format&fit=crop&w=1200&q=80',
-    thumbnailAlt:
-      'Placeholder thumbnail video Cagar Budaya Museum Batu Bara Teluk Bayur menampilkan fasad bangunan bersejarah',
-    accentTint: 'from-[#141414]/75 via-[#141414]/35 to-[#141414]/90',
-    // TODO: Isi dengan tautan YouTube / Google Drive video asli Museum Batu Bara Teluk Bayur
-    videoUrl: null,
+    // Video lokal: public/assets/cagar_budaya.mp4
+    videoSrc: asset('cagar_budaya.mp4'),
+    thumbnailAlt: 'Pratinjau video Cagar Budaya Museum Batu Bara Teluk Bayur',
+    accentTint: 'from-[#141414]/65 via-[#141414]/25 to-[#141414]/85',
   },
 ];
 
 export const CONTACT_DATA = {
   title: 'KONTAK.',
   lead: 'Terbuka untuk kolaborasi dokumentasi, proyek fotografi, maupun produksi video.',
-  splitSeaImage:
-    'https://images.unsplash.com/photo-1742504436769-3d3039fdc801?auto=format&fit=crop&w=1200&q=80',
-  splitSeaLeftAlt: 'Placeholder foto perahu di laut biru bagian kiri',
-  splitSeaRightAlt: 'Placeholder foto perahu di laut biru bagian kanan',
+  splitSeaLeftImage: asset('con1.jpg'),
+  splitSeaRightImage: asset('con2.jpg'),
+  splitSeaLeftAlt: 'Dua orang menaiki perahu di perairan tenang',
+  splitSeaRightAlt: 'Siluet seseorang di perairan saat senja',
   email: '11251017@student.itk.ac.id',
   whatsappDisplay: '085753807946',
   whatsappHref: 'https://wa.me/6285753807946',

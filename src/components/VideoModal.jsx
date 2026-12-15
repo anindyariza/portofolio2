@@ -1,10 +1,15 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Film, X } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export function VideoModal({ project, onClose }) {
   const dialogRef = useRef(null);
   const closeButtonRef = useRef(null);
+  const [mediaFailed, setMediaFailed] = useState(false);
+
+  useEffect(() => {
+    setMediaFailed(false);
+  }, [project]);
 
   useEffect(() => {
     if (!project) return undefined;
@@ -96,29 +101,32 @@ export function VideoModal({ project, onClose }) {
         </div>
 
         <div className="p-4 sm:p-6">
-          {project.videoUrl ? (
+          {project.videoSrc && !mediaFailed ? (
             <div className="aspect-video w-full overflow-hidden rounded-xl border border-white/20 bg-black">
-              <iframe
-                src={project.videoUrl}
-                title={project.title}
-                width={1280}
-                height={720}
-                allow="autoplay; fullscreen; picture-in-picture"
-                allowFullScreen
-                className="h-full w-full"
-              />
+              <video
+                key={project.videoSrc}
+                src={project.videoSrc}
+                controls
+                autoPlay
+                playsInline
+                preload="metadata"
+                aria-label={`Video ${project.title}`}
+                onError={() => setMediaFailed(true)}
+                className="h-full w-full object-contain"
+              >
+                Browser Anda tidak mendukung pemutaran video.
+              </video>
             </div>
           ) : (
-            /* TODO: Ganti status Coming soon ini saat tautan YouTube/Google Drive tersedia */
             <div className="flex aspect-video w-full flex-col items-center justify-center rounded-xl border border-white/20 bg-[#1E1E1E] p-6 text-center">
               <div className="flex h-12 w-12 items-center justify-center rounded-full border border-white/30 bg-[#141414] text-[#FFFFFF]">
                 <Film className="h-6 w-6" aria-hidden="true" />
               </div>
               <p className="mt-4 font-display text-base sm:text-lg font-bold text-[#FFFFFF]">
-                Link video belum ditambahkan (Coming soon)
+                Video belum tersedia saat ini
               </p>
               <p className="mt-2 max-w-md font-sans text-sm text-[#CCCCCC]">
-                Tautan pemutaran untuk <span className="font-semibold text-[#FFFFFF]">{project.title}</span> belum disematkan. Anda dapat menambahkan URL YouTube atau Google Drive pada berkas data portofolio.
+                Video <span className="font-semibold text-[#FFFFFF]">{project.title}</span> belum dapat diputar. Silakan coba lagi nanti.
               </p>
             </div>
           )}

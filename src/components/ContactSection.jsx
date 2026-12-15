@@ -7,7 +7,8 @@ import { SectionHeader } from './SectionHeader';
 export function ContactSection() {
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
-  const [imgFailed, setImgFailed] = useState(false);
+  const [leftImgFailed, setLeftImgFailed] = useState(false);
+  const [rightImgFailed, setRightImgFailed] = useState(false);
 
   const handleCopyEmail = async () => {
     try {
@@ -38,37 +39,37 @@ export function ContactSection() {
           >
             <div className="mx-auto grid max-w-md grid-cols-2 gap-3">
               <div className="framed-media aspect-[3/4] w-full">
-                {imgFailed ? (
+                {leftImgFailed ? (
                   <div className="flex h-full w-full items-center justify-center p-4 text-center text-xs text-[#CCCCCC]">
-                    Placeholder perahu laut (kiri)
+                    Foto kontak kiri belum tersedia
                   </div>
                 ) : (
                   <img
-                    src={CONTACT_DATA.splitSeaImage}
+                    src={CONTACT_DATA.splitSeaLeftImage}
                     alt={CONTACT_DATA.splitSeaLeftAlt}
                     width={600}
                     height={800}
                     loading="lazy"
-                    onError={() => setImgFailed(true)}
-                    className="h-full w-full object-cover object-left transition-transform duration-500 hover:scale-105"
+                    onError={() => setLeftImgFailed(true)}
+                    className="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-105"
                   />
                 )}
               </div>
 
               <div className="framed-media aspect-[3/4] w-full sm:mt-6">
-                {imgFailed ? (
+                {rightImgFailed ? (
                   <div className="flex h-full w-full items-center justify-center p-4 text-center text-xs text-[#CCCCCC]">
-                    Placeholder perahu laut (kanan)
+                    Foto kontak kanan belum tersedia
                   </div>
                 ) : (
                   <img
-                    src={CONTACT_DATA.splitSeaImage}
+                    src={CONTACT_DATA.splitSeaRightImage}
                     alt={CONTACT_DATA.splitSeaRightAlt}
                     width={600}
                     height={800}
                     loading="lazy"
-                    onError={() => setImgFailed(true)}
-                    className="h-full w-full object-cover object-right transition-transform duration-500 hover:scale-105"
+                    onError={() => setRightImgFailed(true)}
+                    className="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-105"
                   />
                 )}
               </div>

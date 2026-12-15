@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, Play } from 'lucide-react';
+import { Film, Play } from 'lucide-react';
 import { VIDEOGRAPHY_WORKS } from '../data/portfolioData';
 import { SectionHeader } from './SectionHeader';
 import { VideoModal } from './VideoModal';
 
 function VideoCard({ project, index, onOpen }) {
-  const [imgFailed, setImgFailed] = useState(false);
+  const [mediaFailed, setMediaFailed] = useState(false);
 
   return (
     <motion.article
@@ -16,40 +16,45 @@ function VideoCard({ project, index, onOpen }) {
       transition={{ duration: 0.45, delay: index * 0.08, ease: 'easeOut' }}
       className="flex flex-col"
     >
-      {/* Framed video thumbnail with interactive play trigger */}
+      {/* Framed video thumbnail: frame pertama dari video lokal */}
       <button
         type="button"
         onClick={() => onOpen(project)}
-        aria-label={`${project.thumbnailCaption}. Buka pratinjau video ${project.title}`}
+        aria-label={`Putar video ${project.title}`}
         className="framed-media group relative aspect-video w-full text-left"
       >
-        {imgFailed ? (
-          <div className="flex h-full w-full items-center justify-center bg-[#1E1E1E] p-6 text-center text-sm text-[#CCCCCC]">
-            {project.thumbnailCaption}
+        {mediaFailed ? (
+          <div className="flex h-full w-full items-center justify-center bg-[#1E1E1E]">
+            <Film className="h-10 w-10 text-[#6F6F6F]" aria-hidden="true" />
           </div>
         ) : (
-          <img
-            src={project.thumbnailSrc}
-            alt={project.thumbnailAlt}
-            width={1200}
-            height={675}
-            loading="lazy"
-            onError={() => setImgFailed(true)}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          <video
+            src={`${project.videoSrc}#t=0.1`}
+            muted
+            playsInline
+            preload="metadata"
+            tabIndex={-1}
+            aria-hidden="true"
+            onError={() => setMediaFailed(true)}
+            className="pointer-events-none h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         )}
 
-        <div
-          aria-hidden="true"
-          className={`absolute inset-0 bg-gradient-to-t ${project.accentTint}`}
-        />
+        {!mediaFailed && (
+          <>
+            <div
+              aria-hidden="true"
+              className={`absolute inset-0 bg-gradient-to-t ${project.accentTint}`}
+            />
 
-        {/* Centered Play icon */}
-        <span className="absolute inset-0 flex items-center justify-center">
-          <span className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-white bg-[#141414]/85 text-[#FFFFFF] transition-transform duration-300 group-hover:scale-110 group-hover:border-[#3B82F6]">
-            <Play className="ml-0.5 h-6 w-6 fill-current" aria-hidden="true" />
-          </span>
-        </span>
+            {/* Centered Play icon */}
+            <span className="absolute inset-0 flex items-center justify-center">
+              <span className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-white bg-[#141414]/85 text-[#FFFFFF] transition-transform duration-300 group-hover:scale-110 group-hover:border-[#3B82F6]">
+                <Play className="ml-0.5 h-6 w-6 fill-current" aria-hidden="true" />
+              </span>
+            </span>
+          </>
+        )}
 
         {/* Thumbnail bottom label */}
         <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
@@ -74,26 +79,14 @@ function VideoCard({ project, index, onOpen }) {
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          {project.videoUrl ? (
-            <a
-              href={project.videoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border-2 border-white/85 bg-[#1E1E1E] px-5 py-2.5 text-sm font-semibold text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#141414] transition-colors sm:w-auto"
-            >
-              <span>Tonton Video / Link Video</span>
-              <ExternalLink className="h-4 w-4" aria-hidden="true" />
-            </a>
-          ) : (
-            <button
-              type="button"
-              onClick={() => onOpen(project)}
-              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border-2 border-white/85 bg-[#1E1E1E] px-5 py-2.5 text-sm font-semibold text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#141414] transition-colors sm:w-auto"
-            >
-              <Play className="h-4 w-4" aria-hidden="true" />
-              <span>Tonton Video / Link Video</span>
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={() => onOpen(project)}
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border-2 border-white/85 bg-[#1E1E1E] px-5 py-2.5 text-sm font-semibold text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#141414] transition-colors sm:w-auto"
+          >
+            <Play className="h-4 w-4" aria-hidden="true" />
+            <span>Tonton Video</span>
+          </button>
         </div>
       </div>
     </motion.article>
