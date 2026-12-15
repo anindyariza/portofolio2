@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Camera, Film } from 'lucide-react';
 import { SKILLS_DATA } from '../data/portfolioData';
 import { SectionHeader } from './SectionHeader';
+import { revealContainer, revealItem, revealScale } from '../lib/motion';
 
 function VintageGearIllustration() {
   return (
@@ -152,10 +153,10 @@ export function SkillsSection() {
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-14">
         {/* Left column: custom illustration of vintage camera, film roll, and clapperboard */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          variants={revealScale}
+          initial="hidden"
+          whileInView="show"
           viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.5, ease: 'easeOut' }}
           className="lg:col-span-5 min-w-0"
         >
           <VintageGearIllustration />
@@ -163,22 +164,25 @@ export function SkillsSection() {
 
         {/* Right column: gear + 2 varied capability cards */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          variants={revealContainer}
+          initial="hidden"
+          whileInView="show"
           viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.5, delay: 0.08, ease: 'easeOut' }}
           className="lg:col-span-7 min-w-0"
         >
           <SectionHeader headingId="keahlian-heading" title={SKILLS_DATA.title} />
 
           {/* Gear identifier */}
-          <div className="mt-6 inline-flex flex-wrap items-center gap-3 rounded-xl border border-white/25 bg-[#1E1E1E] px-4 py-2.5">
+          <motion.div
+            variants={revealItem}
+            className="mt-6 inline-flex flex-wrap items-center gap-3 rounded-xl border border-white/25 bg-[#1E1E1E] px-4 py-2.5"
+          >
             <Camera className="h-5 w-5 text-[#3B82F6]" aria-hidden="true" />
             <span className="font-display text-sm font-extrabold uppercase tracking-wider text-[#FFFFFF]">
               {SKILLS_DATA.gearBrand}
             </span>
             <span className="text-xs text-[#CCCCCC]">{SKILLS_DATA.gearNote}</span>
-          </div>
+          </motion.div>
 
           {/* Two intentionally differentiated capability blocks (R-14) */}
           <div className="mt-8 space-y-5">
@@ -187,16 +191,17 @@ export function SkillsSection() {
               const isPrimary = index === 0;
 
               return (
-                <article
+                <motion.article
                   key={skill.id}
+                  variants={revealItem}
                   className={
                     isPrimary
-                      ? 'rounded-2xl border-2 border-white/90 bg-[#1E1E1E] p-5 sm:p-7'
-                      : 'rounded-2xl border border-white/25 bg-[#141414] p-5 sm:ml-6 sm:p-6'
+                      ? 'rounded-2xl border-2 border-white/90 bg-[#1E1E1E] p-5 sm:p-7 transition-colors duration-300'
+                      : 'rounded-2xl border border-white/25 bg-[#141414] p-5 sm:ml-6 sm:p-6 transition-colors duration-300 hover:border-white/45'
                   }
                 >
-                  <div className="flex items-start gap-4">
-                    <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/20 bg-[#141414] text-[#FFFFFF]">
+                  <div className="group flex items-start gap-4">
+                    <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/20 bg-[#141414] text-[#FFFFFF] transition-all duration-300 group-hover:scale-105 group-hover:border-white/50">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
@@ -208,7 +213,7 @@ export function SkillsSection() {
                       </p>
                     </div>
                   </div>
-                </article>
+                </motion.article>
               );
             })}
           </div>

@@ -4,16 +4,17 @@ import { Expand } from 'lucide-react';
 import { PHOTOGRAPHY_WORKS } from '../data/portfolioData';
 import { SectionHeader } from './SectionHeader';
 import { LightboxModal } from './LightboxModal';
+import { EASE_OUT } from '../lib/motion';
 
 function PhotoCard({ work, index, onOpen }) {
   const [imgFailed, setImgFailed] = useState(false);
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.45, delay: index * 0.06, ease: 'easeOut' }}
+      initial={{ opacity: 0, y: 26, scale: 0.97 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.55, delay: index * 0.06, ease: EASE_OUT }}
       style={{ order: index + 1 }}
       className="group min-w-0"
     >
@@ -77,9 +78,15 @@ export function PhotographyGallery() {
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeader headingId="fotografi-heading" title="FOTOGRAFI." />
-          <p className="max-w-md font-sans text-sm sm:text-base text-[#CCCCCC]">
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.5, delay: 0.1, ease: EASE_OUT }}
+            className="max-w-md font-sans text-sm sm:text-base text-[#CCCCCC]"
+          >
             Empat karya pilihan yang menyoroti potret arsitektur, siluet alam, dan kisah manusia di tepian air. Klik foto untuk membuka tampilan penuh.
-          </p>
+          </motion.p>
         </div>
 
         {/* Asymmetric editorial masonry layout (2 staggered columns on tablet/desktop) */}

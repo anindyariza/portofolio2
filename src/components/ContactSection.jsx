@@ -3,6 +3,13 @@ import { motion } from 'framer-motion';
 import { Check, Copy, ExternalLink, Instagram, Mail, Phone } from 'lucide-react';
 import { CONTACT_DATA } from '../data/portfolioData';
 import { SectionHeader } from './SectionHeader';
+import {
+  EASE_OUT,
+  revealContainer,
+  revealFromLeft,
+  revealFromRight,
+  revealItem,
+} from '../lib/motion';
 
 export function ContactSection() {
   const [copied, setCopied] = useState(false);
@@ -31,14 +38,17 @@ export function ContactSection() {
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-14">
           {/* Left column: signature horizontal 2-piece split-frame ocean boat */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            variants={revealContainer}
+            initial="hidden"
+            whileInView="show"
             viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.5, ease: 'easeOut' }}
             className="lg:col-span-5 min-w-0"
           >
             <div className="mx-auto grid max-w-md grid-cols-2 gap-3">
-              <div className="framed-media aspect-[3/4] w-full">
+              <motion.div
+                variants={revealFromLeft}
+                className="framed-media aspect-[3/4] w-full"
+              >
                 {leftImgFailed ? (
                   <div className="flex h-full w-full items-center justify-center p-4 text-center text-xs text-[#CCCCCC]">
                     Foto kontak kiri belum tersedia
@@ -54,9 +64,12 @@ export function ContactSection() {
                     className="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-105"
                   />
                 )}
-              </div>
+              </motion.div>
 
-              <div className="framed-media aspect-[3/4] w-full sm:mt-6">
+              <motion.div
+                variants={revealFromRight}
+                className="framed-media aspect-[3/4] w-full sm:mt-6"
+              >
                 {rightImgFailed ? (
                   <div className="flex h-full w-full items-center justify-center p-4 text-center text-xs text-[#CCCCCC]">
                     Foto kontak kanan belum tersedia
@@ -72,32 +85,38 @@ export function ContactSection() {
                     className="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-105"
                   />
                 )}
-              </div>
+              </motion.div>
             </div>
           </motion.div>
 
           {/* Right column: interactive contact channels */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            variants={revealContainer}
+            initial="hidden"
+            whileInView="show"
             viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.5, delay: 0.08, ease: 'easeOut' }}
             className="lg:col-span-7 min-w-0"
           >
             <SectionHeader headingId="kontak-heading" title={CONTACT_DATA.title} />
 
-            <p className="mt-5 max-w-xl font-sans text-base sm:text-lg leading-relaxed text-[#CCCCCC]">
+            <motion.p
+              variants={revealItem}
+              className="mt-5 max-w-xl font-sans text-base sm:text-lg leading-relaxed text-[#CCCCCC]"
+            >
               {CONTACT_DATA.lead}
-            </p>
+            </motion.p>
 
             <div className="mt-8 space-y-4">
               {/* Email row with mailto link and Copy button */}
-              <div className="flex flex-col gap-3 rounded-2xl border border-white/20 bg-[#1E1E1E] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+              <motion.div
+                variants={revealItem}
+                className="flex flex-col gap-3 rounded-2xl border border-white/20 bg-[#1E1E1E] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5"
+              >
                 <a
                   href={`mailto:${CONTACT_DATA.email}`}
                   className="group inline-flex min-h-[44px] min-w-0 items-center gap-3 text-[#FFFFFF] hover:text-[#3B82F6] transition-colors"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-[#141414]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-[#141414] transition-transform duration-300 group-hover:scale-105">
                     <Mail className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <span className="min-w-0">
@@ -128,7 +147,7 @@ export function ContactSection() {
                     </>
                   )}
                 </button>
-              </div>
+              </motion.div>
 
               <div aria-live="polite" className="sr-only">
                 {copied ? 'Alamat email berhasil disalin.' : ''}
@@ -141,14 +160,15 @@ export function ContactSection() {
               )}
 
               {/* WhatsApp row */}
-              <a
+              <motion.a
+                variants={revealItem}
                 href={CONTACT_DATA.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-[44px] items-center justify-between gap-4 rounded-2xl border border-white/20 bg-[#1E1E1E] p-4 sm:p-5 text-[#FFFFFF] hover:border-white/75 hover:text-[#3B82F6] transition-colors"
+                className="group flex min-h-[44px] items-center justify-between gap-4 rounded-2xl border border-white/20 bg-[#1E1E1E] p-4 sm:p-5 text-[#FFFFFF] hover:border-white/75 hover:text-[#3B82F6] transition-colors"
               >
                 <span className="inline-flex min-w-0 items-center gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-[#141414] text-[#FFFFFF]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-[#141414] text-[#FFFFFF] transition-transform duration-300 group-hover:scale-105">
                     <Phone className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <span className="min-w-0">
@@ -161,17 +181,18 @@ export function ContactSection() {
                   </span>
                 </span>
                 <ExternalLink className="h-4 w-4 shrink-0 text-[#CCCCCC]" aria-hidden="true" />
-              </a>
+              </motion.a>
 
               {/* Instagram row */}
-              <a
+              <motion.a
+                variants={revealItem}
                 href={CONTACT_DATA.instagramHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-[44px] items-center justify-between gap-4 rounded-2xl border border-white/20 bg-[#1E1E1E] p-4 sm:p-5 text-[#FFFFFF] hover:border-white/75 hover:text-[#3B82F6] transition-colors"
+                className="group flex min-h-[44px] items-center justify-between gap-4 rounded-2xl border border-white/20 bg-[#1E1E1E] p-4 sm:p-5 text-[#FFFFFF] hover:border-white/75 hover:text-[#3B82F6] transition-colors"
               >
                 <span className="inline-flex min-w-0 items-center gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-[#141414] text-[#FFFFFF]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-[#141414] text-[#FFFFFF] transition-transform duration-300 group-hover:scale-105">
                     <Instagram className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <span className="min-w-0">
@@ -184,13 +205,19 @@ export function ContactSection() {
                   </span>
                 </span>
                 <ExternalLink className="h-4 w-4 shrink-0 text-[#CCCCCC]" aria-hidden="true" />
-              </a>
+              </motion.a>
             </div>
           </motion.div>
         </div>
       </section>
 
-      <footer className="border-t border-white/15 bg-[#141414] px-4 sm:px-6 lg:px-8 py-8">
+      <motion.footer
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, amount: 0.4 }}
+        transition={{ duration: 0.5, ease: EASE_OUT }}
+        className="border-t border-white/15 bg-[#141414] px-4 sm:px-6 lg:px-8 py-8"
+      >
         <div className="mx-auto flex max-w-6xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs sm:text-sm text-[#9A9A9A]">
           <p>
             <span className="font-display font-bold text-[#FFFFFF]">Portofolio.</span>{' '}
@@ -198,7 +225,7 @@ export function ContactSection() {
           </p>
           <p>Photographer &amp; Videographer, Institut Teknologi Kalimantan</p>
         </div>
-      </footer>
+      </motion.footer>
     </>
   );
 }

@@ -4,16 +4,17 @@ import { Film, Play } from 'lucide-react';
 import { VIDEOGRAPHY_WORKS } from '../data/portfolioData';
 import { SectionHeader } from './SectionHeader';
 import { VideoModal } from './VideoModal';
+import { EASE_OUT } from '../lib/motion';
 
 function VideoCard({ project, index, onOpen }) {
   const [mediaFailed, setMediaFailed] = useState(false);
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.45, delay: index * 0.08, ease: 'easeOut' }}
+      initial={{ opacity: 0, y: 26, scale: 0.97 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.55, delay: index * 0.08, ease: EASE_OUT }}
       className="flex flex-col"
     >
       {/* Framed video thumbnail: frame pertama dari video lokal */}
@@ -105,9 +106,15 @@ export function VideographySection() {
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeader headingId="videografi-heading" title="VIDEOGRAFI." />
-          <p className="max-w-md font-sans text-sm sm:text-base text-[#CCCCCC]">
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.5, delay: 0.1, ease: EASE_OUT }}
+            className="max-w-md font-sans text-sm sm:text-base text-[#CCCCCC]"
+          >
             Proyek video dokumenter dan karya cerita visual yang dikerjakan dari tahap perencanaan hingga penyuntingan.
-          </p>
+          </motion.p>
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2 lg:gap-12">
