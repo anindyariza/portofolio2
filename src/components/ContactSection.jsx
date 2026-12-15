@@ -112,7 +112,7 @@ export function ContactSection() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  aria-label="Salin alamat email"
+                  aria-label={copied ? 'Tersalin, email berhasil disalin' : 'Salin Email'}
                   className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl border border-white/30 bg-[#141414] px-4 py-2 text-xs sm:text-sm font-medium text-[#FFFFFF] hover:border-white hover:bg-[#262626] transition-colors"
                 >
                   {copied ? (

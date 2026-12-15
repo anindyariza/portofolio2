@@ -18,7 +18,7 @@ export function HeroSection() {
           alt={HERO_DATA.backgroundAlt}
           width={1920}
           height={1280}
-          fetchPriority="high"
+          fetchpriority="high"
           decoding="async"
           onError={() => setImgFailed(true)}
           className="absolute inset-0 h-full w-full object-cover object-center"

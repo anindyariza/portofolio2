@@ -20,7 +20,7 @@ function VideoCard({ project, index, onOpen }) {
       <button
         type="button"
         onClick={() => onOpen(project)}
-        aria-label={`Buka pratinjau video ${project.title}`}
+        aria-label={`${project.thumbnailCaption}. Buka pratinjau video ${project.title}`}
         className="framed-media group relative aspect-video w-full text-left"
       >
         {imgFailed ? (

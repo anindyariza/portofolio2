@@ -19,7 +19,7 @@ function PhotoCard({ work, index, onOpen }) {
       <button
         type="button"
         onClick={() => onOpen(index)}
-        aria-label={`Lihat foto ${work.title} dalam ukuran penuh`}
+        aria-label={`${work.category} ${work.title}. Lihat foto dalam ukuran penuh`}
         className="framed-media relative block w-full text-left transition-transform duration-300 hover:-translate-y-1 active:translate-y-0"
       >
         <div className={`relative w-full overflow-hidden ${work.aspectClass}`}>
