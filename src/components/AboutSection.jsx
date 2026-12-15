@@ -42,8 +42,8 @@ export function AboutSection() {
               )}
             </div>
 
-            {/* Bottom frame: foto kedua (me1.jpg), offset slightly for split-card feel */}
-            <div className="framed-media aspect-[16/11] w-[92%] justify-self-end shadow-lg">
+            {/* Bottom frame: foto kedua (me1.jpg), offset only on desktop for split-card feel */}
+            <div className="framed-media aspect-[16/11] w-full lg:w-[92%] lg:justify-self-end shadow-lg">
               {bottomImgFailed ? (
                 <div className="flex h-full w-full items-center justify-center p-4 text-center text-sm text-[#CCCCCC]">
                   Foto kedua belum tersedia (me1.jpg)

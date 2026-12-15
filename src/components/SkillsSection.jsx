@@ -6,14 +6,14 @@ import { SectionHeader } from './SectionHeader';
 function VintageGearIllustration() {
   return (
     <div
-      className="framed-media mx-auto flex max-w-md items-center justify-center bg-[#1E1E1E] p-8 sm:p-10"
+      className="framed-media mx-auto flex max-w-md items-center justify-center bg-[#1E1E1E] p-5 sm:p-10"
       aria-hidden="true"
     >
       <svg
         viewBox="0 0 360 280"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="h-auto w-full max-w-[300px]"
+        className="h-auto w-full max-w-[220px] sm:max-w-[300px]"
       >
         {/* Clapperboard angled behind */}
         <g transform="translate(175 28) rotate(12)">
@@ -191,8 +191,8 @@ export function SkillsSection() {
                   key={skill.id}
                   className={
                     isPrimary
-                      ? 'rounded-2xl border-2 border-white/90 bg-[#1E1E1E] p-6 sm:p-7'
-                      : 'rounded-2xl border border-white/25 bg-[#141414] p-6 sm:ml-6'
+                      ? 'rounded-2xl border-2 border-white/90 bg-[#1E1E1E] p-5 sm:p-7'
+                      : 'rounded-2xl border border-white/25 bg-[#141414] p-5 sm:ml-6 sm:p-6'
                   }
                 >
                   <div className="flex items-start gap-4">

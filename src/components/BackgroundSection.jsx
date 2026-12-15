@@ -41,7 +41,7 @@ export function BackgroundSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.5, ease: 'easeOut' }}
-          className="lg:col-span-5 min-w-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4"
+          className="lg:col-span-5 min-w-0 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-1"
         >
           <FramedCollageItem
             item={BACKGROUND_DATA.collageImages[0]}

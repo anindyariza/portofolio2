@@ -55,7 +55,7 @@ export function ContactSection() {
                 )}
               </div>
 
-              <div className="framed-media mt-6 aspect-[3/4] w-full">
+              <div className="framed-media aspect-[3/4] w-full sm:mt-6">
                 {imgFailed ? (
                   <div className="flex h-full w-full items-center justify-center p-4 text-center text-xs text-[#CCCCCC]">
                     Placeholder perahu laut (kanan)

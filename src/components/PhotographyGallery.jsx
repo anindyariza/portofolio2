@@ -14,7 +14,8 @@ function PhotoCard({ work, index, onOpen }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.45, delay: index * 0.06, ease: 'easeOut' }}
-      className="group"
+      style={{ order: index + 1 }}
+      className="group min-w-0"
     >
       <button
         type="button"
@@ -46,7 +47,7 @@ function PhotoCard({ work, index, onOpen }) {
                 <p className="text-xs font-medium uppercase tracking-wider text-[#CCCCCC]">
                   {work.category}
                 </p>
-                <h3 className="mt-0.5 font-display text-base sm:text-lg font-bold text-[#FFFFFF]">
+                <h3 className="mt-0.5 break-words font-display text-base sm:text-lg font-bold text-[#FFFFFF]">
                   {work.title}
                 </h3>
               </div>
@@ -83,7 +84,7 @@ export function PhotographyGallery() {
 
         {/* Asymmetric editorial masonry layout (2 staggered columns on tablet/desktop) */}
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-          <div className="flex flex-col gap-6 lg:gap-8 min-w-0">
+          <div className="contents md:flex md:min-w-0 md:flex-col md:gap-6 lg:gap-8">
             {leftColumnWorks.map((work) => {
               const workIndex = PHOTOGRAPHY_WORKS.findIndex((item) => item.id === work.id);
               return (
@@ -97,7 +98,7 @@ export function PhotographyGallery() {
             })}
           </div>
 
-          <div className="flex flex-col gap-6 lg:gap-8 md:pt-12 min-w-0">
+          <div className="contents md:flex md:min-w-0 md:flex-col md:gap-6 md:pt-12 lg:gap-8">
             {rightColumnWorks.map((work) => {
               const workIndex = PHOTOGRAPHY_WORKS.findIndex((item) => item.id === work.id);
               return (

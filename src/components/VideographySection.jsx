@@ -65,7 +65,7 @@ function VideoCard({ project, index, onOpen }) {
           <p className="text-xs font-medium uppercase tracking-wider text-[#9A9A9A]">
             {project.subtitle}
           </p>
-          <h3 className="mt-1 font-display text-xl sm:text-2xl font-extrabold uppercase tracking-tight text-[#FFFFFF]">
+          <h3 className="mt-1 break-words font-display text-lg sm:text-2xl font-extrabold uppercase tracking-tight text-[#FFFFFF]">
             {project.title}
           </h3>
           <p className="mt-2 font-sans text-sm sm:text-base leading-relaxed text-[#CCCCCC]">
@@ -79,7 +79,7 @@ function VideoCard({ project, index, onOpen }) {
               href={project.videoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border-2 border-white/85 bg-[#1E1E1E] px-5 py-2.5 text-sm font-semibold text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#141414] transition-colors"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border-2 border-white/85 bg-[#1E1E1E] px-5 py-2.5 text-sm font-semibold text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#141414] transition-colors sm:w-auto"
             >
               <span>Tonton Video / Link Video</span>
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -88,7 +88,7 @@ function VideoCard({ project, index, onOpen }) {
             <button
               type="button"
               onClick={() => onOpen(project)}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border-2 border-white/85 bg-[#1E1E1E] px-5 py-2.5 text-sm font-semibold text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#141414] transition-colors"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border-2 border-white/85 bg-[#1E1E1E] px-5 py-2.5 text-sm font-semibold text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#141414] transition-colors sm:w-auto"
             >
               <Play className="h-4 w-4" aria-hidden="true" />
               <span>Tonton Video / Link Video</span>

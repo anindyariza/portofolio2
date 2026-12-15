@@ -55,7 +55,7 @@ export function Navbar() {
           <span className="truncate font-normal text-[#CCCCCC]">Anindya Riza Al-Fath</span>
         </a>
 
-        <nav aria-label="Navigasi utama" className="hidden md:flex items-center gap-1 lg:gap-2">
+        <nav aria-label="Navigasi utama" className="hidden lg:flex items-center gap-1 lg:gap-2">
           {NAV_LINKS.map((item) => (
             <a
               key={item.href}
@@ -74,7 +74,7 @@ export function Navbar() {
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
           aria-label={menuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
-          className="md:hidden inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-lg border border-white/25 bg-[#1E1E1E] px-3 text-sm font-medium text-[#FFFFFF] hover:border-white/60 active:bg-[#2A2A2A] transition-colors"
+          className="lg:hidden inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-2 rounded-lg border border-white/25 bg-[#1E1E1E] px-3 text-sm font-medium text-[#FFFFFF] hover:border-white/60 active:bg-[#2A2A2A] transition-colors"
         >
           {menuOpen ? (
             <X className="h-4 w-4" aria-hidden="true" />
@@ -89,7 +89,7 @@ export function Navbar() {
         <nav
           id="mobile-navigation"
           aria-label="Navigasi seluler"
-          className="md:hidden border-t border-white/15 bg-[#141414] px-4 py-4"
+          className="lg:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/15 bg-[#141414] px-4 py-4"
         >
           <ul className="flex flex-col gap-1">
             {NAV_LINKS.map((item) => (

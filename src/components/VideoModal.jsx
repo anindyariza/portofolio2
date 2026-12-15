@@ -69,7 +69,7 @@ export function VideoModal({ project, onClose }) {
         initial={{ opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.2, ease: 'easeOut' }}
-        className="relative flex w-full max-w-3xl flex-col overflow-hidden rounded-2xl border-2 border-white/90 bg-[#141414]"
+        className="relative flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-y-auto rounded-2xl border-2 border-white/90 bg-[#141414]"
       >
         <div className="flex items-center justify-between gap-4 border-b border-white/15 px-4 py-3 sm:px-6">
           <div className="min-w-0">

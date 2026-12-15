@@ -40,7 +40,7 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: 'easeOut' }}
-          className="font-display text-base sm:text-xl font-light tracking-wide text-[#CCCCCC]"
+          className="font-display text-sm sm:text-xl font-light tracking-wide text-[#CCCCCC]"
         >
           {HERO_DATA.intro}
         </motion.p>
@@ -50,7 +50,7 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.08, ease: 'easeOut' }}
-          className="mt-3 font-display text-5xl sm:text-7xl lg:text-8xl font-black uppercase tracking-[-0.02em] leading-[0.95] text-[#FFFFFF]"
+          className="mt-3 font-display text-[2.75rem] min-[380px]:text-5xl sm:text-7xl lg:text-8xl font-black uppercase tracking-[-0.02em] leading-[0.95] text-[#FFFFFF]"
         >
           {HERO_DATA.title}
         </motion.h1>
@@ -59,7 +59,7 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.16, ease: 'easeOut' }}
-          className="mt-4 font-display text-lg sm:text-2xl font-light tracking-wide text-[#CCCCCC]"
+          className="mt-4 font-display text-base sm:text-2xl font-light tracking-wide text-[#CCCCCC]"
         >
           {HERO_DATA.subtitle}
         </motion.p>
@@ -68,17 +68,17 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.24, ease: 'easeOut' }}
-          className="mt-10 flex flex-wrap items-center justify-center gap-4"
+          className="mt-10 flex flex-wrap items-center justify-center gap-3 sm:gap-4"
         >
           <a
             href="#fotografi"
-            className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#FFFFFF] px-6 py-3 text-sm font-semibold text-[#141414] hover:bg-[#E5E5E5] active:scale-[0.99] transition-all"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#FFFFFF] px-5 sm:px-6 py-3 text-sm font-semibold text-[#141414] hover:bg-[#E5E5E5] active:scale-[0.99] transition-all"
           >
             Lihat Karya
           </a>
           <a
             href="#kontak"
-            className="inline-flex min-h-[44px] items-center justify-center rounded-xl border-2 border-white/85 bg-[#141414]/80 px-6 py-3 text-sm font-semibold text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#141414] active:scale-[0.99] transition-all"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-xl border-2 border-white/85 bg-[#141414]/80 px-5 sm:px-6 py-3 text-sm font-semibold text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#141414] active:scale-[0.99] transition-all"
           >
             Hubungi Saya
           </a>
