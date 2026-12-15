@@ -1,0 +1,124 @@
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { Expand } from 'lucide-react';
+import { PHOTOGRAPHY_WORKS } from '../data/portfolioData';
+import { SectionHeader } from './SectionHeader';
+import { LightboxModal } from './LightboxModal';
+
+function PhotoCard({ work, index, onOpen }) {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.45, delay: index * 0.06, ease: 'easeOut' }}
+      className="group"
+    >
+      <button
+        type="button"
+        onClick={() => onOpen(index)}
+        aria-label={`Lihat foto ${work.title} dalam ukuran penuh`}
+        className="framed-media relative block w-full text-left transition-transform duration-300 hover:-translate-y-1 active:translate-y-0"
+      >
+        <div className={`relative w-full overflow-hidden ${work.aspectClass}`}>
+          {imgFailed ? (
+            <div className="flex h-full w-full items-center justify-center bg-[#1E1E1E] p-6 text-center text-sm text-[#CCCCCC]">
+              {work.title}
+            </div>
+          ) : (
+            <img
+              src={work.src}
+              alt={work.alt}
+              width={work.width}
+              height={work.height}
+              loading="lazy"
+              onError={() => setImgFailed(true)}
+              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          )}
+
+          {/* Scrim + always-accessible label and expand indicator */}
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#141414]/95 via-[#141414]/70 to-transparent p-4 sm:p-5">
+            <div className="flex items-end justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-xs font-medium uppercase tracking-wider text-[#CCCCCC]">
+                  {work.category}
+                </p>
+                <h3 className="mt-0.5 font-display text-base sm:text-lg font-bold text-[#FFFFFF]">
+                  {work.title}
+                </h3>
+              </div>
+              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/60 bg-[#141414]/85 text-[#FFFFFF] group-hover:border-[#3B82F6] group-hover:text-[#3B82F6] transition-colors">
+                <Expand className="h-4 w-4" aria-hidden="true" />
+              </span>
+            </div>
+          </div>
+        </div>
+      </button>
+    </motion.article>
+  );
+}
+
+export function PhotographyGallery() {
+  const [activeIndex, setActiveIndex] = useState(null);
+
+  const leftColumnWorks = [PHOTOGRAPHY_WORKS[0], PHOTOGRAPHY_WORKS[2]];
+  const rightColumnWorks = [PHOTOGRAPHY_WORKS[1], PHOTOGRAPHY_WORKS[3]];
+
+  return (
+    <section
+      id="fotografi"
+      aria-labelledby="fotografi-heading"
+      className="py-16 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 border-t border-white/10"
+    >
+      <div className="mx-auto max-w-6xl">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <SectionHeader headingId="fotografi-heading" title="FOTOGRAFI." />
+          <p className="max-w-md font-sans text-sm sm:text-base text-[#CCCCCC]">
+            Empat karya pilihan yang menyoroti potret arsitektur, siluet alam, dan kisah manusia di tepian air. Klik foto untuk membuka tampilan penuh.
+          </p>
+        </div>
+
+        {/* Asymmetric editorial masonry layout (2 staggered columns on tablet/desktop) */}
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+          <div className="flex flex-col gap-6 lg:gap-8 min-w-0">
+            {leftColumnWorks.map((work) => {
+              const workIndex = PHOTOGRAPHY_WORKS.findIndex((item) => item.id === work.id);
+              return (
+                <PhotoCard
+                  key={work.id}
+                  work={work}
+                  index={workIndex}
+                  onOpen={setActiveIndex}
+                />
+              );
+            })}
+          </div>
+
+          <div className="flex flex-col gap-6 lg:gap-8 md:pt-12 min-w-0">
+            {rightColumnWorks.map((work) => {
+              const workIndex = PHOTOGRAPHY_WORKS.findIndex((item) => item.id === work.id);
+              return (
+                <PhotoCard
+                  key={work.id}
+                  work={work}
+                  index={workIndex}
+                  onOpen={setActiveIndex}
+                />
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      <LightboxModal
+        works={PHOTOGRAPHY_WORKS}
+        activeIndex={activeIndex}
+        onClose={() => setActiveIndex(null)}
+        onSelectIndex={setActiveIndex}
+      />
+    </section>
+  );
+}

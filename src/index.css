@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #141414;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  /* Base-layer pointer affordance (R-39) */
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  [role='button'],
+  [role='link'] {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  /* High-contrast keyboard focus ring (R-32) */
+  :focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  /* Signature rounded white frame replicating the original PDF slide language */
+  .framed-media {
+    border: 2px solid rgba(255, 255, 255, 0.92);
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: #1e1e1e;
+  }
+
+  /* Subtle diagonal editorial lines (#222222 / ~0.3 opacity) for canvas depth */
+  .bg-editorial-lines {
+    background-image: repeating-linear-gradient(
+      -35deg,
+      rgba(34, 34, 34, 0.35) 0px,
+      rgba(34, 34, 34, 0.35) 1px,
+      transparent 1px,
+      transparent 64px
+    );
+  }
+}
