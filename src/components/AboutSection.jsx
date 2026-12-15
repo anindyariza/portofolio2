@@ -60,9 +60,6 @@ export function AboutSection() {
               )}
             </div>
           </div>
-          <p className="mt-3 text-center text-xs text-[#9A9A9A]">
-            Visual placeholder (Unsplash), siap diganti foto profil asli
-          </p>
         </motion.div>
 
         {/* Right column: editorial biography */}

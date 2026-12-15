@@ -1,3 +1,7 @@
+// Aset lokal disimpan di folder public/assets/ dan diakses lewat BASE_URL
+// agar tetap berjalan saat di-deploy di subfolder (mis. GitHub Pages).
+const asset = (filename) => `${import.meta.env.BASE_URL}assets/${filename}`;
+
 // TODO: Ganti seluruh URL placeholder Unsplash dan videoUrl null dengan aset asli Anda.
 
 export const NAV_LINKS = [
@@ -13,10 +17,9 @@ export const HERO_DATA = {
   intro: 'Hey, my name is',
   title: 'ANINDYA.',
   subtitle: 'Photographer and Videographer',
-  // Placeholder Unsplash: daun pakis hijau gelap (ganti dengan foto makro alam asli Anda)
-  backgroundImage:
-    'https://images.unsplash.com/photo-1648873195151-1f1088628f84?auto=format&fit=crop&w=1920&q=85',
-  backgroundAlt: 'Latar makro dedaunan pakis hijau gelap di hutan tropis',
+  // Gambar latar homepage: letakkan file di public/assets/halaman_utama.jpg
+  backgroundImage: asset('halaman_utama.jpg'),
+  backgroundAlt: 'Latar belakang halaman utama Anindya Riza Al-Fath',
 };
 
 export const ABOUT_DATA = {
@@ -25,11 +28,10 @@ export const ABOUT_DATA = {
   subtitle: 'Profil Saya',
   description:
     'Saya mahasiswa Informatika yang punya passion di bidang fotografi dan seni visual. Lewat eksplorasi mandiri menggunakan kamera saya, saya fokus menangkap momen dan mengolahnya menjadi karya yang baik untuk dipublikasikan.',
-  // Split-frame portrait menggunakan satu foto penuh yang diposisikan berbeda di dua bingkai putih
-  splitPortraitImage:
-    'https://images.unsplash.com/photo-1647589047037-ba94e650388f?auto=format&fit=crop&w=1000&q=80',
-  splitPortraitTopAlt: 'Placeholder foto profil bagian atas Anindya Riza Al-Fath',
-  splitPortraitBottomAlt: 'Placeholder foto profil memegang mikrofon di ruangan gelap',
+  // Split-frame portrait: letakkan file di public/assets/me.jpg
+  splitPortraitImage: asset('me.jpg'),
+  splitPortraitTopAlt: 'Foto profil Anindya Riza Al-Fath',
+  splitPortraitBottomAlt: 'Anindya Riza Al-Fath memegang mikrofon',
 };
 
 export const BACKGROUND_DATA = {
