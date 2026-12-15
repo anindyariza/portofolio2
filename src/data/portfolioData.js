@@ -28,10 +28,11 @@ export const ABOUT_DATA = {
   subtitle: 'Profil Saya',
   description:
     'Saya mahasiswa Informatika yang punya passion di bidang fotografi dan seni visual. Lewat eksplorasi mandiri menggunakan kamera saya, saya fokus menangkap momen dan mengolahnya menjadi karya yang baik untuk dipublikasikan.',
-  // Split-frame portrait: letakkan file di public/assets/me.jpg
-  splitPortraitImage: asset('me.jpg'),
+  // Split-frame portrait: foto atas public/assets/me.jpg, foto bawah public/assets/me1.jpg
+  splitPortraitTopImage: asset('me.jpg'),
+  splitPortraitBottomImage: asset('me1.jpg'),
   splitPortraitTopAlt: 'Foto profil Anindya Riza Al-Fath',
-  splitPortraitBottomAlt: 'Anindya Riza Al-Fath memegang mikrofon',
+  splitPortraitBottomAlt: 'Foto Anindya Riza Al-Fath saat berkegiatan',
 };
 
 export const BACKGROUND_DATA = {

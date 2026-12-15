@@ -25,13 +25,13 @@ export function HeroSection() {
         />
       )}
 
-      {/* Controlled dark scrim ensuring WCAG AA >= 4.5:1 across entire text footprint */}
+      {/* Lighter dark scrim: background tetap terlihat jelas, teks tetap kontras */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[#141414]/70"
+        className="absolute inset-0 bg-[#141414]/20"
         style={{
           backgroundImage:
-            'radial-gradient(circle at 50% 48%, rgba(20,20,20,0.68) 0%, rgba(20,20,20,0.82) 70%, #141414 100%)',
+            'radial-gradient(circle at 50% 48%, rgba(20,20,20,0.4) 0%, rgba(20,20,20,0.55) 60%, rgba(20,20,20,0.85) 100%)',
         }}
       />
 

@@ -4,7 +4,8 @@ import { ABOUT_DATA } from '../data/portfolioData';
 import { SectionHeader } from './SectionHeader';
 
 export function AboutSection() {
-  const [imgFailed, setImgFailed] = useState(false);
+  const [topImgFailed, setTopImgFailed] = useState(false);
+  const [bottomImgFailed, setBottomImgFailed] = useState(false);
 
   return (
     <section
@@ -22,40 +23,40 @@ export function AboutSection() {
           className="lg:col-span-5 min-w-0"
         >
           <div className="mx-auto grid max-w-sm grid-cols-1 gap-3">
-            {/* Top half frame: face / upper portrait */}
+            {/* Top frame: foto utama (me.jpg) */}
             <div className="framed-media aspect-[16/10] w-full shadow-lg">
-              {imgFailed ? (
+              {topImgFailed ? (
                 <div className="flex h-full w-full items-center justify-center p-4 text-center text-sm text-[#CCCCCC]">
-                  Placeholder potret bagian atas (Anindya)
+                  Foto profil belum tersedia (me.jpg)
                 </div>
               ) : (
                 <img
-                  src={ABOUT_DATA.splitPortraitImage}
+                  src={ABOUT_DATA.splitPortraitTopImage}
                   alt={ABOUT_DATA.splitPortraitTopAlt}
                   width={1000}
                   height={625}
                   loading="lazy"
-                  onError={() => setImgFailed(true)}
-                  className="h-full w-full object-cover object-[50%_18%] transition-transform duration-500 hover:scale-105"
+                  onError={() => setTopImgFailed(true)}
+                  className="h-full w-full object-cover object-[50%_20%] transition-transform duration-500 hover:scale-105"
                 />
               )}
             </div>
 
-            {/* Bottom half frame: holding microphone, offset slightly for split-card feel */}
+            {/* Bottom frame: foto kedua (me1.jpg), offset slightly for split-card feel */}
             <div className="framed-media aspect-[16/11] w-[92%] justify-self-end shadow-lg">
-              {imgFailed ? (
+              {bottomImgFailed ? (
                 <div className="flex h-full w-full items-center justify-center p-4 text-center text-sm text-[#CCCCCC]">
-                  Placeholder potret memegang mikrofon
+                  Foto kedua belum tersedia (me1.jpg)
                 </div>
               ) : (
                 <img
-                  src={ABOUT_DATA.splitPortraitImage}
+                  src={ABOUT_DATA.splitPortraitBottomImage}
                   alt={ABOUT_DATA.splitPortraitBottomAlt}
                   width={1000}
                   height={688}
                   loading="lazy"
-                  onError={() => setImgFailed(true)}
-                  className="h-full w-full object-cover object-[50%_72%] transition-transform duration-500 hover:scale-105"
+                  onError={() => setBottomImgFailed(true)}
+                  className="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-105"
                 />
               )}
             </div>
