@@ -161,10 +161,10 @@ export const VIDEOGRAPHY_WORKS = [
   {
     id: 'jerat-maya',
     title: 'JERAT MAYA',
-    subtitle: 'Karya Film Pendek / Video Penghargaan',
-    thumbnailCaption: 'Jerat Maya: Penghargaan & Visual Poster',
+    subtitle: 'Film Pendek / Juara 2 Hari Anak Nasional Kab. Berau',
+    thumbnailCaption: 'Jerat Maya: Juara 2 Lomba Hari Anak Nasional',
     description:
-      'Proyek videografi bertema kesadaran digital dengan visual piala penghargaan emas berlatar biru.',
+      'Kisah Maya, seorang siswi SMA yang perlahan terjerumus ke sisi gelap dunia maya hingga mengancam masa depannya. Terinspirasi dari kasus nyata di kalangan remaja, film pendek ini mengingatkan kita untuk bijak, waspada, dan menjaga batasan saat berinteraksi di internet dan media sosial.',
     youtubeId: 'N-cwhYQEKPs',
     youtubeUrl: 'https://youtu.be/N-cwhYQEKPs',
     thumbnailSrc: youtubeThumbnail('N-cwhYQEKPs'),
@@ -178,7 +178,7 @@ export const VIDEOGRAPHY_WORKS = [
     subtitle: 'Museum Batu Bara Teluk Bayur',
     thumbnailCaption: 'KOTA TUA - Museum Batu Bara Teluk Bayur',
     description:
-      'Dokumentasi visual cagar budaya dan arsitektur bersejarah Museum Batu Bara Teluk Bayur.',
+      'Video dokumenter tentang Museum Batu Bara Teluk Bayur, cagar budaya di Kalimantan Timur yang menyimpan jejak sejarah pertambangan batu bara di Berau.',
     youtubeId: 'TUP6mygV3mg',
     youtubeUrl: 'https://youtu.be/TUP6mygV3mg',
     thumbnailSrc: youtubeThumbnail('TUP6mygV3mg'),
