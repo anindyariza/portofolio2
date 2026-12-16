@@ -85,7 +85,7 @@ export function PhotographyGallery() {
             transition={{ duration: 0.5, delay: 0.1, ease: EASE_OUT }}
             className="max-w-md font-sans text-sm sm:text-base text-[#CCCCCC]"
           >
-            Empat karya pilihan yang menyoroti potret arsitektur, siluet alam, dan kisah manusia di tepian air. Klik foto untuk membuka tampilan penuh.
+            Empat karya pilihan yang menyoroti potret arsitektur, detail alam, dan kisah manusia di tepian air. Klik foto untuk membuka tampilan penuh.
           </motion.p>
         </div>
 

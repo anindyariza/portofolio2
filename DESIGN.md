@@ -97,7 +97,7 @@ Gunakan kombinasi font modern *sans-serif* yang tegas untuk judul dan bersih unt
 * **Judul Section:** `FOTOGRAFI.`
 * **Daftar Aset Foto (4 Karya Utama):**
   1. *Architectural & Candid Portrait:* Dua siswi berhijab menghadap fasad bangunan putih minimalis.
-  2. *Nature Vertical Silhouette:* Siluet pepohonan tinggi di hutan saat matahari terbit/terbenam (*golden hour*).
+  2. *Golden Dew on Wild Grass:* Close-up bulir rumput liar yang berkilau keemasan saat *golden hour*, dengan tetesan embun dan benang jaring laba-laba di antara tangkainya.
   3. *Landscape / Nature Spot:* Dermaga/jembatan kecil biru di tengah danau jernih yang dikelilingi hutan lebat (Labuan Cermin / Berau).
   4. *Human Interest & Water:* Dua orang menaiki perahu kayu kecil membelah perairan tenang dengan pantulan cahaya keemasan.
 

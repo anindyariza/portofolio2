@@ -117,17 +117,17 @@ export const PHOTOGRAPHY_WORKS = [
     aspectClass: 'aspect-[4/5]',
   },
   {
-    id: 'nature-silhouette',
-    title: 'Nature Vertical Silhouette',
-    category: 'Alam & Golden Hour',
+    id: 'nature-golden-grass',
+    title: 'Golden Dew on Wild Grass',
+    category: 'Alam & Detail',
     description:
-      'Siluet pepohonan tinggi di kawasan hutan saat cahaya keemasan matahari menembus kanopi.',
+      'Detail bulir rumput liar yang berkilau keemasan saat terkena cahaya matahari sore, dipertegas oleh tetesan embun dan benang jaring laba-laba di antara tangkainya.',
     // Foto galeri 2: public/assets/fg2.jpg
     src: asset('fg2.jpg'),
-    alt: 'Karya fotografi siluet pepohonan tinggi saat matahari terbit atau terbenam',
-    width: 1200,
-    height: 2133,
-    aspectClass: 'aspect-[3/4]',
+    alt: 'Karya fotografi close-up bulir rumput liar keemasan dengan tetesan embun dan benang jaring laba-laba',
+    width: 1195,
+    height: 896,
+    aspectClass: 'aspect-[4/3]',
   },
   {
     id: 'labuan-cermin-pier',
