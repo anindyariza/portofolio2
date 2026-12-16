@@ -63,7 +63,7 @@ export function SectionHeader({
       <motion.h2
         id={headingId}
         variants={headerTitle}
-        className="mt-2 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold uppercase tracking-[-0.02em] text-[#FFFFFF]"
+        className="mt-2 font-display text-[1.75rem] sm:text-4xl lg:text-5xl font-extrabold uppercase tracking-[-0.02em] text-[#FFFFFF]"
       >
         {title}
       </motion.h2>

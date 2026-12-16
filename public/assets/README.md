@@ -1,7 +1,8 @@
-# Folder Aset Foto & Video
+# Folder Aset Foto
 
-Letakkan file gambar/video Anda di folder ini (`public/assets/`). File akan otomatis
-diakses lewat `assets/<nama-file>` oleh aplikasi.
+Letakkan file gambar Anda di folder ini (`public/assets/`). File akan otomatis
+diakses lewat `assets/<nama-file>` oleh aplikasi. Video tidak lagi disimpan di
+folder ini karena sudah memakai embed YouTube.
 
 ## File yang sudah terhubung
 
@@ -16,17 +17,24 @@ diakses lewat `assets/<nama-file>` oleh aplikasi.
 | `fg2.jpg`             | Galeri "Fotografi" urutan 2                    | Portrait, mis. 1200×2133 px               |
 | `fg3.jpg`             | Galeri "Fotografi" urutan 3                    | Landscape 4:3, mis. 1600×1200 px          |
 | `fg4.jpg`             | Galeri "Fotografi" urutan 4                    | Landscape 4:3, mis. 1600×1200 px          |
-| `jerat_maya.mp4`      | Video "Videografi" urutan 1                    | MP4 (H.264 + AAC), mis. 1080p             |
-| `cagar_budaya.mp4`    | Video "Videografi" urutan 2                    | MP4 (H.264 + AAC), mis. 1080p             |
 | `con1.jpg`            | Foto kiri bagian "Kontak"                      | Bebas (tampil 3:4, mis. 1200×900 px)      |
 | `con2.jpg`            | Foto kanan bagian "Kontak"                     | Bebas (tampil 3:4, mis. 1200×677 px)      |
 
+## Video YouTube
+
+Video diputar langsung di website lewat embed YouTube. Thumbnail kartu diambil
+otomatis dari YouTube, jadi tidak perlu file MP4 lokal.
+
+| Proyek       | Link YouTube                 |
+| ------------ | ---------------------------- |
+| Jerat Maya   | https://youtu.be/N-cwhYQEKPs |
+| Cagar Budaya | https://youtu.be/TUP6mygV3mg |
+
 ## Catatan
 
-- Nama file harus sama persis (huruf kecil, ekstensi `.jpg` / `.mp4`).
+- Nama file gambar harus sama persis (huruf kecil, ekstensi `.jpg`).
 - Format `.jpg` disarankan agar ukuran file tetap ringan; kompres hingga
-  di bawah ±500 KB per gambar supaya halaman cepat dimuat. Untuk video, gunakan
-  MP4 (H.264) agar dapat diputar di semua browser.
+  di bawah ±500 KB per gambar supaya halaman cepat dimuat.
 - Jika salah satu file belum ada, halaman akan menampilkan latar gelap/teks
   fallback pada bagian tersebut tanpa mengganggu bagian lain.
 - Foto asli yang belum dioptimalkan disimpan di folder `raw-assets/` di root

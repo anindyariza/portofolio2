@@ -26,7 +26,7 @@ export function HeroSection() {
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="relative flex min-h-[88dvh] md:min-h-[100dvh] items-center justify-center overflow-hidden bg-[#141414] px-4 sm:px-6 lg:px-8 pt-20 pb-14"
+      className="relative flex min-h-[82dvh] md:min-h-[100dvh] items-center justify-center overflow-hidden bg-[#141414] px-4 sm:px-6 lg:px-8 pt-20 pb-10 sm:pb-14"
     >
       {/* Hero image rendered directly in HTML with fetchPriority="high" (R-40) */}
       {!imgFailed && (
@@ -77,7 +77,7 @@ export function HeroSection() {
         <motion.h1
           id="hero-heading"
           variants={heroTextItem}
-          className="mt-3 font-display text-[2.75rem] min-[380px]:text-5xl sm:text-7xl lg:text-8xl font-black uppercase tracking-[-0.02em] leading-[0.95] text-[#FFFFFF]"
+          className="mt-3 font-display text-[clamp(2.5rem,11vw,3rem)] sm:text-7xl lg:text-8xl font-black uppercase tracking-[-0.02em] leading-[0.95] text-[#FFFFFF]"
         >
           {HERO_DATA.title}
         </motion.h1>
@@ -91,7 +91,7 @@ export function HeroSection() {
 
         <motion.div
           variants={heroTextItem}
-          className="mt-10 flex flex-wrap items-center justify-center gap-3 sm:gap-4"
+          className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:mt-10 sm:gap-4"
         >
           <a
             href="#fotografi"

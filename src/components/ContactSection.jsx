@@ -33,9 +33,9 @@ export function ContactSection() {
       <section
         id="kontak"
         aria-labelledby="kontak-heading"
-        className="py-16 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 border-t border-white/10"
+        className="section-y px-4 sm:px-6 lg:px-8 border-t border-white/10"
       >
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-14">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
           {/* Left column: signature horizontal 2-piece split-frame ocean boat */}
           <motion.div
             variants={revealContainer}
@@ -101,12 +101,12 @@ export function ContactSection() {
 
             <motion.p
               variants={revealItem}
-              className="mt-5 max-w-xl font-sans text-base sm:text-lg leading-relaxed text-[#CCCCCC]"
+              className="mt-4 max-w-xl font-sans text-base sm:mt-5 sm:text-lg leading-relaxed text-[#CCCCCC]"
             >
               {CONTACT_DATA.lead}
             </motion.p>
 
-            <div className="mt-8 space-y-4">
+            <div className="mt-7 space-y-3 sm:mt-8 sm:space-y-4">
               {/* Email row with mailto link and Copy button */}
               <motion.div
                 variants={revealItem}
@@ -216,7 +216,7 @@ export function ContactSection() {
         whileInView={{ opacity: 1 }}
         viewport={{ once: true, amount: 0.4 }}
         transition={{ duration: 0.5, ease: EASE_OUT }}
-        className="border-t border-white/15 bg-[#141414] px-4 sm:px-6 lg:px-8 py-8"
+        className="border-t border-white/15 bg-[#141414] px-4 py-6 sm:px-6 sm:py-8 lg:px-8"
       >
         <div className="mx-auto flex max-w-6xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs sm:text-sm text-[#9A9A9A]">
           <p>

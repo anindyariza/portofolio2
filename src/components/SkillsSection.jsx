@@ -7,7 +7,7 @@ import { revealContainer, revealItem, revealScale } from '../lib/motion';
 function VintageGearIllustration() {
   return (
     <div
-      className="framed-media mx-auto flex max-w-md items-center justify-center bg-[#1E1E1E] p-5 sm:p-10"
+      className="framed-media mx-auto flex max-w-[20rem] items-center justify-center bg-[#1E1E1E] p-5 sm:max-w-md sm:p-10"
       aria-hidden="true"
     >
       <svg
@@ -148,9 +148,9 @@ export function SkillsSection() {
     <section
       id="keahlian"
       aria-labelledby="keahlian-heading"
-      className="py-16 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 border-t border-white/10"
+      className="section-y px-4 sm:px-6 lg:px-8 border-t border-white/10"
     >
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-14">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
         {/* Left column: custom illustration of vintage camera, film roll, and clapperboard */}
         <motion.div
           variants={revealScale}
@@ -185,7 +185,7 @@ export function SkillsSection() {
           </motion.div>
 
           {/* Two intentionally differentiated capability blocks (R-14) */}
-          <div className="mt-8 space-y-5">
+          <div className="mt-7 space-y-4 sm:mt-8 sm:space-y-5">
             {SKILLS_DATA.items.map((skill, index) => {
               const Icon = skill.id === 'fotografi' ? Camera : Film;
               const isPrimary = index === 0;

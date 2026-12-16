@@ -1,16 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Film, X } from 'lucide-react';
+import { ExternalLink, Film, X } from 'lucide-react';
 import { EASE_OUT } from '../lib/motion';
 
 export function VideoModal({ project, onClose }) {
   const dialogRef = useRef(null);
   const closeButtonRef = useRef(null);
-  const [mediaFailed, setMediaFailed] = useState(false);
-
-  useEffect(() => {
-    setMediaFailed(false);
-  }, [project]);
 
   useEffect(() => {
     if (!project) return undefined;
@@ -27,7 +22,7 @@ export function VideoModal({ project, onClose }) {
 
       if (event.key === 'Tab' && dialogRef.current) {
         const focusables = dialogRef.current.querySelectorAll(
-          'button:not([disabled]), [href], video[controls], [tabindex]:not([tabindex="-1"])'
+          'button:not([disabled]), [href], iframe, [tabindex]:not([tabindex="-1"])'
         );
         if (focusables.length === 0) return;
         const first = focusables[0];
@@ -54,6 +49,10 @@ export function VideoModal({ project, onClose }) {
       }
     };
   }, [project, onClose]);
+
+  const embedUrl = project?.youtubeId
+    ? `https://www.youtube.com/embed/${project.youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`
+    : null;
 
   return (
     <AnimatePresence>
@@ -108,26 +107,22 @@ export function VideoModal({ project, onClose }) {
             </div>
 
             <div className="p-4 sm:p-6">
-              {project.videoSrc && !mediaFailed ? (
+              {embedUrl ? (
                 <motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.3, delay: 0.08, ease: 'easeOut' }}
                   className="aspect-video w-full overflow-hidden rounded-xl border border-white/20 bg-black"
                 >
-                  <video
-                    key={project.videoSrc}
-                    src={project.videoSrc}
-                    controls
-                    autoPlay
-                    playsInline
-                    preload="metadata"
-                    aria-label={`Video ${project.title}`}
-                    onError={() => setMediaFailed(true)}
-                    className="h-full w-full object-contain"
-                  >
-                    Browser Anda tidak mendukung pemutaran video.
-                  </video>
+                  <iframe
+                    key={project.youtubeId}
+                    src={embedUrl}
+                    title={`Video ${project.title}`}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    className="h-full w-full border-0"
+                  />
                 </motion.div>
               ) : (
                 <div className="flex aspect-video w-full flex-col items-center justify-center rounded-xl border border-white/20 bg-[#1E1E1E] p-6 text-center">
@@ -143,9 +138,23 @@ export function VideoModal({ project, onClose }) {
                 </div>
               )}
 
-              <p className="mt-4 font-sans text-sm leading-relaxed text-[#CCCCCC]">
-                {project.description}
-              </p>
+              <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                <p className="max-w-xl font-sans text-sm leading-relaxed text-[#CCCCCC]">
+                  {project.description}
+                </p>
+
+                {project.youtubeUrl && (
+                  <a
+                    href={project.youtubeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] shrink-0 items-center gap-2 self-start rounded-xl border border-white/25 px-3 py-2 text-xs font-semibold text-[#FFFFFF] transition-colors hover:border-white hover:bg-[#1E1E1E] sm:text-sm"
+                  >
+                    Buka di YouTube
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                )}
+              </div>
             </div>
           </motion.div>
         </motion.div>

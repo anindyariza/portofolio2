@@ -58,6 +58,12 @@
     background-color: #1e1e1e;
   }
 
+  /* Fluid vertical rhythm: ikut mengecil di layar sempit, tetap lega di desktop */
+  .section-y {
+    padding-top: clamp(3rem, 6.5vw, 6.75rem);
+    padding-bottom: clamp(3rem, 6.5vw, 6.75rem);
+  }
+
   /* Subtle diagonal editorial lines (#222222 / ~0.3 opacity) for canvas depth */
   .bg-editorial-lines {
     background-image: repeating-linear-gradient(
@@ -67,5 +73,12 @@
       transparent 1px,
       transparent 64px
     );
+  }
+}
+
+/* Foto galeri memakai rasio seragam saat tampil 2 kolom di ponsel */
+@media (max-width: 767px) {
+  .photo-frame {
+    aspect-ratio: 4 / 5;
   }
 }

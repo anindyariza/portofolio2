@@ -106,11 +106,11 @@ Gunakan kombinasi font modern *sans-serif* yang tegas untuk judul dan bersih unt
 * **Judul Section:** `VIDEOGRAFI.`
 * **Daftar Proyek Video:**
   1. **JERAT MAYA**
-     * *Thumbnail:* Piala penghargaan emas dengan latar biru dan judul "Jerat Maya".
-     * *Aksi:* Tombol `"Tonton Video / Link Video"` (membuka modal video atau tautan eksternal).
+     * *Thumbnail:* Piala penghargaan emas dengan latar biru dan judul "Jerat Maya" (diambil dari YouTube).
+     * *Aksi:* Tombol `"Tonton Video"` membuka modal berisi embed YouTube `https://youtu.be/N-cwhYQEKPs`, plus tautan eksternal ke YouTube.
   2. **CAGAR BUDAYA MUSEUM BATUBARA (Museum Batu Bara Teluk Bayur)**
-     * *Thumbnail:* Fasad bangunan Museum Batu Bara Teluk Bayur dengan plang nama "KOTA TUA - Museum Batu Bara Teluk Bayur".
-     * *Aksi:* Tombol `"Tonton Video / Link Video"`.
+     * *Thumbnail:* Fasad bangunan Museum Batu Bara Teluk Bayur dengan plang nama "KOTA TUA - Museum Batu Bara Teluk Bayur" (diambil dari YouTube).
+     * *Aksi:* Tombol `"Tonton Video"` membuka modal berisi embed YouTube `https://youtu.be/TUP6mygV3mg`, plus tautan eksternal ke YouTube.
 
 ### H. Kontak & Footer (`#kontak`)
 * **Layout:** Grid 2 kolom (Kiri: Foto *split-frame* perahu nelayan/warga di laut biru; Kanan: Informasi kontak).

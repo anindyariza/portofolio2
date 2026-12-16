@@ -2,6 +2,10 @@
 // agar tetap berjalan saat di-deploy di subfolder (mis. GitHub Pages).
 const asset = (filename) => `${import.meta.env.BASE_URL}assets/${filename}`;
 
+// Thumbnail resmi YouTube; dipakai sebagai pratinjau kartu videografi.
+const youtubeThumbnail = (id) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+const youtubeThumbnailFallback = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+
 export const NAV_LINKS = [
   { label: 'Tentang', href: '#tentang' },
   { label: 'Latar Belakang', href: '#latar-belakang' },
@@ -161,8 +165,10 @@ export const VIDEOGRAPHY_WORKS = [
     thumbnailCaption: 'Jerat Maya: Penghargaan & Visual Poster',
     description:
       'Proyek videografi bertema kesadaran digital dengan visual piala penghargaan emas berlatar biru.',
-    // Video lokal: public/assets/jerat_maya.mp4
-    videoSrc: asset('jerat_maya.mp4'),
+    youtubeId: 'N-cwhYQEKPs',
+    youtubeUrl: 'https://youtu.be/N-cwhYQEKPs',
+    thumbnailSrc: youtubeThumbnail('N-cwhYQEKPs'),
+    thumbnailFallbackSrc: youtubeThumbnailFallback('N-cwhYQEKPs'),
     thumbnailAlt: 'Pratinjau video Jerat Maya',
     accentTint: 'from-[#0F274A]/70 via-[#132F5B]/40 to-[#141414]/85',
   },
@@ -173,8 +179,10 @@ export const VIDEOGRAPHY_WORKS = [
     thumbnailCaption: 'KOTA TUA - Museum Batu Bara Teluk Bayur',
     description:
       'Dokumentasi visual cagar budaya dan arsitektur bersejarah Museum Batu Bara Teluk Bayur.',
-    // Video lokal: public/assets/cagar_budaya.mp4
-    videoSrc: asset('cagar_budaya.mp4'),
+    youtubeId: 'TUP6mygV3mg',
+    youtubeUrl: 'https://youtu.be/TUP6mygV3mg',
+    thumbnailSrc: youtubeThumbnail('TUP6mygV3mg'),
+    thumbnailFallbackSrc: youtubeThumbnailFallback('TUP6mygV3mg'),
     thumbnailAlt: 'Pratinjau video Cagar Budaya Museum Batu Bara Teluk Bayur',
     accentTint: 'from-[#141414]/65 via-[#141414]/25 to-[#141414]/85',
   },

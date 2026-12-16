@@ -17,9 +17,9 @@ export function AboutSection() {
     <section
       id="tentang"
       aria-labelledby="tentang-heading"
-      className="py-16 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 border-t border-white/10"
+      className="section-y px-4 sm:px-6 lg:px-8 border-t border-white/10"
     >
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
         {/* Left column: signature 2-piece split-frame portrait */}
         <motion.div
           variants={revealContainer}
@@ -28,11 +28,11 @@ export function AboutSection() {
           viewport={{ once: true, amount: 0.25 }}
           className="lg:col-span-5 min-w-0"
         >
-          <div className="mx-auto grid max-w-sm grid-cols-1 gap-3">
+          <div className="mx-auto grid max-w-sm grid-cols-1 gap-3 min-[360px]:grid-cols-2 lg:grid-cols-1">
             {/* Top frame: foto utama (me.jpg) */}
             <motion.div
               variants={revealFromLeft}
-              className="framed-media aspect-[16/10] w-full shadow-lg"
+              className="framed-media aspect-[16/10] w-full shadow-lg min-[360px]:aspect-[3/4] lg:aspect-[16/10]"
             >
               {topImgFailed ? (
                 <div className="flex h-full w-full items-center justify-center p-4 text-center text-sm text-[#CCCCCC]">
@@ -51,10 +51,10 @@ export function AboutSection() {
               )}
             </motion.div>
 
-            {/* Bottom frame: foto kedua (me1.jpg), offset only on desktop for split-card feel */}
+            {/* Bottom frame: foto kedua (me1.jpg), offset untuk split-card feel */}
             <motion.div
               variants={revealFromRight}
-              className="framed-media aspect-[16/11] w-full lg:w-[92%] lg:justify-self-end shadow-lg"
+              className="framed-media aspect-[16/11] w-full shadow-lg min-[360px]:mt-6 min-[360px]:aspect-[3/4] lg:mt-0 lg:w-[92%] lg:justify-self-end lg:aspect-[16/11]"
             >
               {bottomImgFailed ? (
                 <div className="flex h-full w-full items-center justify-center p-4 text-center text-sm text-[#CCCCCC]">
@@ -91,14 +91,14 @@ export function AboutSection() {
 
           <motion.h3
             variants={revealItem}
-            className="mt-8 font-display text-xl sm:text-2xl font-semibold text-[#FFFFFF]"
+            className="mt-6 font-display text-xl sm:mt-8 sm:text-2xl font-semibold text-[#FFFFFF]"
           >
             {ABOUT_DATA.subtitle}
           </motion.h3>
 
           <motion.p
             variants={revealItem}
-            className="mt-4 max-w-2xl font-sans text-base sm:text-lg leading-[1.7] text-[#CCCCCC]"
+            className="mt-3 max-w-2xl font-sans text-base sm:mt-4 sm:text-lg leading-[1.7] text-[#CCCCCC]"
           >
             {ABOUT_DATA.description}
           </motion.p>

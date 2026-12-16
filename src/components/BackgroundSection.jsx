@@ -38,9 +38,9 @@ export function BackgroundSection() {
     <section
       id="latar-belakang"
       aria-labelledby="latar-belakang-heading"
-      className="py-16 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 border-t border-white/10"
+      className="section-y px-4 sm:px-6 lg:px-8 border-t border-white/10"
     >
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start lg:gap-14">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-14">
         {/* Left column: 2-photo framed collage */}
         <motion.div
           variants={revealContainer}
@@ -73,17 +73,17 @@ export function BackgroundSection() {
 
           <motion.p
             variants={revealItem}
-            className="mt-6 max-w-2xl font-sans text-base sm:text-lg leading-[1.7] text-[#CCCCCC]"
+            className="mt-5 max-w-2xl font-sans text-base sm:mt-6 sm:text-lg leading-[1.7] text-[#CCCCCC]"
           >
             {BACKGROUND_DATA.intro}
           </motion.p>
 
-          <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2">
+          <div className="mt-8 grid grid-cols-1 gap-7 sm:mt-10 sm:grid-cols-2 sm:gap-8">
             <motion.div variants={revealItem}>
               <h3 className="border-b border-white/20 pb-2 font-display text-lg font-bold uppercase tracking-wide text-[#FFFFFF]">
                 Pendidikan
               </h3>
-              <ul className="mt-4 space-y-5">
+              <ul className="mt-4 space-y-4 sm:space-y-5">
                 {BACKGROUND_DATA.education.map((edu) => (
                   <li key={edu.institution} className="space-y-1">
                     <p className="font-display text-base font-semibold text-[#FFFFFF]">
@@ -101,7 +101,7 @@ export function BackgroundSection() {
               <h3 className="border-b border-white/20 pb-2 font-display text-lg font-bold uppercase tracking-wide text-[#FFFFFF]">
                 Pengalaman
               </h3>
-              <ul className="mt-4 space-y-5">
+              <ul className="mt-4 space-y-4 sm:space-y-5">
                 {BACKGROUND_DATA.experience.map((exp) => (
                   <li key={exp.role} className="space-y-1">
                     <p className="font-display text-base font-semibold text-[#FFFFFF]">
