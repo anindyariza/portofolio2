@@ -26,7 +26,7 @@ export function HeroSection() {
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="relative flex min-h-[82dvh] md:min-h-[100dvh] items-center justify-center overflow-hidden bg-[#141414] px-4 sm:px-6 lg:px-8 pt-20 pb-10 sm:pb-14"
+      className="relative flex min-h-[100dvh] snap-start items-center justify-center overflow-hidden bg-[#141414] px-4 sm:px-6 lg:px-8 pt-20 pb-10 sm:pb-14"
     >
       {/* Hero image rendered directly in HTML with fetchPriority="high" (R-40) */}
       {!imgFailed && (

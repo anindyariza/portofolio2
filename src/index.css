@@ -5,7 +5,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 4.5rem;
+    scroll-snap-type: y proximity;
     background-color: #141414;
     color: #ffffff;
     font-family: 'Inter', sans-serif;
@@ -14,6 +14,7 @@
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
+      scroll-snap-type: none;
     }
 
     *,
@@ -58,10 +59,16 @@
     background-color: #1e1e1e;
   }
 
-  /* Fluid vertical rhythm: ikut mengecil di layar sempit, tetap lega di desktop */
+  /* Setiap section memenuhi satu layar; halaman tetap bisa digulir per bagian */
   .section-y {
-    padding-top: clamp(3rem, 6.5vw, 6.75rem);
-    padding-bottom: clamp(3rem, 6.5vw, 6.75rem);
+    display: flex;
+    min-height: 100vh;
+    min-height: 100dvh;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: clamp(5.5rem, 8vw, 7rem);
+    padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
+    scroll-snap-align: start;
   }
 
   /* Subtle diagonal editorial lines (#222222 / ~0.3 opacity) for canvas depth */
