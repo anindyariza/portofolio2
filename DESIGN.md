@@ -117,8 +117,7 @@ Gunakan kombinasi font modern *sans-serif* yang tegas untuk judul dan bersih unt
 * **Konten Teks (Kanan):**
   * Judul: `KONTAK.`
   * Daftar Kontak Interaktif (dapat diklik langsung):
-    * **Email:** `11251017@student.itk.ac.id` (`mailto:11251017@student.itk.ac.id`) + tombol *Copy Email*.
-    * **No. HP / WhatsApp:** `085753807946` (tautan ke `https://wa.me/6285753807946`).
+    * **Email:** `anindyarizaalfath21@gmail.com` (`mailto:anindyarizaalfath21@gmail.com`) + tombol *Copy Email*.
     * **Instagram:** `@GKITEMNINA` (tautan ke `https://instagram.com/gkitemnina`).
 
 ---
@@ -143,4 +142,4 @@ Gunakan kombinasi font modern *sans-serif* yang tegas untuk judul dan bersih unt
 ## 7. Prompt Siap Pakai untuk AI Code Generator
 Salin dan tempel *prompt* di bawah ini bersama file `DESIGN.md` ini saat meminta AI membuatkan kode React:
 
-> *"Buatkan website portofolio responsif dalam satu aplikasi React (menggunakan Tailwind CSS dan Lucide Icons) berdasarkan seluruh spesifikasi konten, palet warna, tipografi, dan tata letak di dalam `DESIGN.md`. Pastikan setiap foto dan thumbnail video memiliki ciri khas bingkai putih melengkung (`border-2 border-white rounded-2xl`) di atas latar belakang gelap (`#141414`), lengkapi galeri fotografi dengan fitur Lightbox modal saat diklik, dan buat tautan kontak (Email, WhatsApp, Instagram) serta tombol video berfungsi secara interaktif. Gunakan placeholder gambar berkualitas tinggi dari Unsplash yang sesuai dengan deskripsi masing-masing foto di `DESIGN.md` agar siap saya ganti dengan aset asli saya."*
+> *"Buatkan website portofolio responsif dalam satu aplikasi React (menggunakan Tailwind CSS dan Lucide Icons) berdasarkan seluruh spesifikasi konten, palet warna, tipografi, dan tata letak di dalam `DESIGN.md`. Pastikan setiap foto dan thumbnail video memiliki ciri khas bingkai putih melengkung (`border-2 border-white rounded-2xl`) di atas latar belakang gelap (`#141414`), lengkapi galeri fotografi dengan fitur Lightbox modal saat diklik, dan buat tautan kontak (Email, Instagram) serta tombol video berfungsi secara interaktif. Gunakan placeholder gambar berkualitas tinggi dari Unsplash yang sesuai dengan deskripsi masing-masing foto di `DESIGN.md` agar siap saya ganti dengan aset asli saya."*

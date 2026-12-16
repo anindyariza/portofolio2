@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Check, Copy, ExternalLink, Instagram, Mail, Phone } from 'lucide-react';
+import { Check, Copy, ExternalLink, Instagram, Mail } from 'lucide-react';
 import { CONTACT_DATA } from '../data/portfolioData';
 import { SectionHeader } from './SectionHeader';
 import {
@@ -158,30 +158,6 @@ export function ContactSection() {
                   Browser memblokir salin otomatis. Silakan salin langsung: {CONTACT_DATA.email}
                 </p>
               )}
-
-              {/* WhatsApp row */}
-              <motion.a
-                variants={revealItem}
-                href={CONTACT_DATA.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex min-h-[44px] items-center justify-between gap-4 rounded-2xl border border-white/20 bg-[#1E1E1E] p-4 sm:p-5 text-[#FFFFFF] hover:border-white/75 hover:text-[#3B82F6] transition-colors"
-              >
-                <span className="inline-flex min-w-0 items-center gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-[#141414] text-[#FFFFFF] transition-transform duration-300 group-hover:scale-105">
-                    <Phone className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-xs uppercase tracking-wider text-[#9A9A9A]">
-                      No. HP / WhatsApp
-                    </span>
-                    <span className="block font-sans text-sm sm:text-base font-medium">
-                      {CONTACT_DATA.whatsappDisplay}
-                    </span>
-                  </span>
-                </span>
-                <ExternalLink className="h-4 w-4 shrink-0 text-[#CCCCCC]" aria-hidden="true" />
-              </motion.a>
 
               {/* Instagram row */}
               <motion.a

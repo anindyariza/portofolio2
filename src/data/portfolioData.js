@@ -195,9 +195,7 @@ export const CONTACT_DATA = {
   splitSeaRightImage: asset('con2.jpg'),
   splitSeaLeftAlt: 'Dua orang menaiki perahu di perairan tenang',
   splitSeaRightAlt: 'Siluet seseorang di perairan saat senja',
-  email: '11251017@student.itk.ac.id',
-  whatsappDisplay: '085753807946',
-  whatsappHref: 'https://wa.me/6285753807946',
+  email: 'anindyarizaalfath21@gmail.com',
   instagramHandle: '@GKITEMNINA',
   instagramHref: 'https://instagram.com/gkitemnina',
 };
