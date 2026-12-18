@@ -12,8 +12,6 @@ export const NAV_LINKS = [
   { label: 'Tentang', href: '#tentang' },
   { label: 'Latar Belakang', href: '#latar-belakang' },
   { label: 'Keahlian', href: '#keahlian' },
-  { label: 'Fotografi', href: '#fotografi' },
-  { label: 'Videografi', href: '#videografi' },
   { label: 'Kontak', href: '#kontak' },
 ];
 
@@ -106,77 +104,45 @@ export const SKILLS_DATA = {
   ],
 };
 
-export const PHOTOGRAPHY_WORKS = [
-  {
-    id: 'arch-portrait',
+// Metadata kurasi untuk slot album fotografi. File dibaca otomatis dari
+// public/assets/alfg01.jpg–alfg20.jpg; slot tanpa metadata memakai teks default.
+export const ALBUM_PHOTO_META = {
+  alfg01: {
     title: 'Architectural & Candid Portrait',
     category: 'Portrait & Arsitektur',
     description:
       'Komposisi minimalis yang memadukan subjek candid di depan fasad bangunan putih dengan permainan garis dan cahaya natural.',
-    // Foto galeri 1: public/assets/fg1.jpg
-    src: asset('fg1.jpg'),
     alt: 'Karya fotografi architectural dan candid portrait dua siswi di depan fasad bangunan putih',
     width: 1600,
     height: 1200,
-    aspectClass: 'aspect-[4/5]',
   },
-  {
-    id: 'nature-golden-grass',
+  alfg02: {
     title: 'Golden Dew on Wild Grass',
     category: 'Alam & Detail',
     description:
       'Detail bulir rumput liar yang berkilau keemasan saat terkena cahaya matahari sore, dipertegas oleh tetesan embun dan benang jaring laba-laba di antara tangkainya.',
-    // Foto galeri 2: public/assets/fg2.jpg
-    src: asset('fg2.jpg'),
     alt: 'Karya fotografi close-up bulir rumput liar keemasan dengan tetesan embun dan benang jaring laba-laba',
     width: 1195,
     height: 896,
-    aspectClass: 'aspect-[4/3]',
   },
-  {
-    id: 'labuan-cermin-pier',
+  alfg03: {
     title: 'Landscape / Nature Spot',
     category: 'Lanskap Berau',
     description:
       'Dermaga kayu di tepi perairan danau jernih yang dikelilingi vegetasi hutan lebat (Labuan Cermin / Berau).',
-    // Foto galeri 3: public/assets/fg3.jpg
-    src: asset('fg3.jpg'),
     alt: 'Karya fotografi dermaga kayu di danau jernih yang dikelilingi hutan lebat',
     width: 1600,
     height: 1200,
-    aspectClass: 'aspect-[3/2]',
   },
-  {
-    id: 'human-interest-boat',
+  alfg04: {
     title: 'Human Interest & Water',
     category: 'Human Interest',
     description:
       'Perahu kayu kecil di perairan tenang dengan pantulan cahaya keemasan senja.',
-    // Foto galeri 4: public/assets/fg4.jpg
-    src: asset('fg4.jpg'),
     alt: 'Karya fotografi perahu kayu di perairan tenang dengan pantulan cahaya keemasan senja',
     width: 1600,
     height: 1200,
-    aspectClass: 'aspect-[10/7]',
   },
-];
-
-const pickPhotoAlbumMeta = ({ title, category, description, alt, width, height }) => ({
-  title,
-  category,
-  description,
-  alt,
-  width,
-  height,
-});
-
-// Metadata kurasi untuk slot album fotografi. File dibaca otomatis dari
-// public/assets/alfg01.jpg–alfg20.jpg; slot tanpa metadata memakai teks default.
-export const ALBUM_PHOTO_META = {
-  alfg01: pickPhotoAlbumMeta(PHOTOGRAPHY_WORKS[0]),
-  alfg02: pickPhotoAlbumMeta(PHOTOGRAPHY_WORKS[1]),
-  alfg03: pickPhotoAlbumMeta(PHOTOGRAPHY_WORKS[2]),
-  alfg04: pickPhotoAlbumMeta(PHOTOGRAPHY_WORKS[3]),
 };
 
 export const ALBUM_PHOTOGRAPHY = albumAssets.map(({ slot, file }) => {
@@ -198,9 +164,13 @@ export const ALBUM_PHOTOGRAPHY = albumAssets.map(({ slot, file }) => {
   };
 });
 
-export const VIDEOGRAPHY_WORKS = [
+// Album videografi memakai penomoran slot alvd01–alvd20. Video tetap diputar
+// lewat embed YouTube (tanpa file MP4 lokal); tambahkan entri baru dengan pola
+// properti yang sama ke dalam array ini.
+export const ALBUM_VIDEOGRAPHY = [
   {
-    id: 'jerat-maya',
+    id: 'alvd01',
+    slot: 'alvd01',
     title: 'JERAT MAYA',
     subtitle: 'Film Pendek / Juara 2 Hari Anak Nasional Kab. Berau',
     thumbnailCaption: 'Jerat Maya: Juara 2 Lomba Hari Anak Nasional',
@@ -214,7 +184,8 @@ export const VIDEOGRAPHY_WORKS = [
     accentTint: 'from-[#0F274A]/70 via-[#132F5B]/40 to-[#141414]/85',
   },
   {
-    id: 'museum-batubara',
+    id: 'alvd02',
+    slot: 'alvd02',
     title: 'CAGAR BUDAYA MUSEUM BATUBARA',
     subtitle: 'Museum Batu Bara Teluk Bayur',
     thumbnailCaption: 'KOTA TUA - Museum Batu Bara Teluk Bayur',
@@ -227,14 +198,6 @@ export const VIDEOGRAPHY_WORKS = [
     thumbnailAlt: 'Pratinjau video Cagar Budaya Museum Batu Bara Teluk Bayur',
     accentTint: 'from-[#141414]/65 via-[#141414]/25 to-[#141414]/85',
   },
-];
-
-// Album videografi memakai penomoran slot alvd01–alvd20. Video tetap diputar
-// lewat embed YouTube (tanpa file MP4 lokal); tambahkan entri baru dengan pola
-// properti yang sama seperti VIDEOGRAPHY_WORKS.
-export const ALBUM_VIDEOGRAPHY = [
-  { ...VIDEOGRAPHY_WORKS[0], id: 'alvd01', slot: 'alvd01' },
-  { ...VIDEOGRAPHY_WORKS[1], id: 'alvd02', slot: 'alvd02' },
 ];
 
 export const CONTACT_DATA = {

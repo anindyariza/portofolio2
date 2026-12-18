@@ -5,8 +5,6 @@ import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
 import { BackgroundSection } from './components/BackgroundSection';
 import { SkillsSection } from './components/SkillsSection';
-import { PhotographyGallery } from './components/PhotographyGallery';
-import { VideographySection } from './components/VideographySection';
 import { ContactSection } from './components/ContactSection';
 import { PhotographyAlbum } from './pages/PhotographyAlbum';
 import { VideographyAlbum } from './pages/VideographyAlbum';
@@ -60,8 +58,6 @@ function HomePage() {
       <AboutSection />
       <BackgroundSection />
       <SkillsSection />
-      <PhotographyGallery />
-      <VideographySection />
       <ContactSection />
     </>
   );

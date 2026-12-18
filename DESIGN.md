@@ -52,7 +52,7 @@ Gunakan kombinasi font modern *sans-serif* yang tegas untuk judul dan bersih unt
 
 ### A. Navbar (Sticky / Floating Minimalist)
 * **Kiri:** Logo teks `Portofolio.` / `Anindya Riza Al-Fath`
-* **Kanan:** Navigasi *smooth-scroll* ke `#tentang`, `#latar-belakang`, `#keahlian`, `#fotografi`, `#videografi`, `#kontak`.
+* **Kanan:** Navigasi *smooth-scroll* ke `#tentang`, `#latar-belakang`, `#keahlian`, `#kontak`.
 
 ### B. Hero Section (`#home`)
 * **Layout:** *Full-screen* (`min-h-screen`), rata tengah (*centered*).
@@ -61,7 +61,7 @@ Gunakan kombinasi font modern *sans-serif* yang tegas untuk judul dan bersih unt
   * Sub-judul atas: `Hey, my name is`
   * Judul Utama (Besar): `ANINDYA.`
   * Sub-judul bawah: `Photographer and Videographer`
-  * *CTA Button (Opsional):* Tombol minimalis `"Lihat Karya"` (scroll ke galeri) & `"Hubungi Saya"`.
+  * *CTA Button:* Tombol minimalis `"Lihat Karya"` (menuju album `/album/fotografi`) & `"Hubungi Saya"` (scroll ke `#kontak`).
 
 ### C. Tentang Saya (`#tentang`)
 * **Layout:** Grid 2 kolom (*Asymmetric Split*).
@@ -93,34 +93,14 @@ Gunakan kombinasi font modern *sans-serif* yang tegas untuk judul dan bersih unt
   * **Card 2 — VIDEOGRAFI:** *"Mampu melakukan proses shooting video, mulai dari perencanaan, pengambilan gambar, hingga menghasilkan footage yang berkualitas."*
   * **Gaya Kartu (Diperbarui):** Kedua kartu memakai bingkai putih seragam (`border-2 border-white/90`, radius `16px`, latar `#1E1E1E`) tanpa offset atau border asimetris, dan masing-masing merupakan tautan ke halaman album: `Buka Album FOTOGRAFI` → `/album/fotografi` dan `Buka Album VIDEOGRAFI` → `/album/videografi` dengan ikon panah. Saat hover/fokus, border berubah menjadi aksen biru `#3B82F6`.
 
-### F. Galeri Fotografi (`#fotografi`)
-* **Layout:** *Bento Grid* / *Asymmetric Masonry Grid* dengan bingkai putih (`border-2 border-white rounded-2xl`), dilengkapi fitur **Lightbox Modal** saat foto diklik untuk melihat ukuran penuh.
-* **Judul Section:** `FOTOGRAFI.`
-* **Daftar Aset Foto (4 Karya Utama):**
-  1. *Architectural & Candid Portrait:* Dua siswi berhijab menghadap fasad bangunan putih minimalis.
-  2. *Golden Dew on Wild Grass:* Close-up bulir rumput liar yang berkilau keemasan saat *golden hour*, dengan tetesan embun dan benang jaring laba-laba di antara tangkainya.
-  3. *Landscape / Nature Spot:* Dermaga/jembatan kecil biru di tengah danau jernih yang dikelilingi hutan lebat (Labuan Cermin / Berau).
-  4. *Human Interest & Water:* Dua orang menaiki perahu kayu kecil membelah perairan tenang dengan pantulan cahaya keemasan.
-
-### G. Karya Videografi (`#videografi`)
-* **Layout:** 2 Card Video besar bertumpuk vertikal atau berdampingan (*2-column showcase*) dengan *thumbnail* berbingkai putih, tombol *Play* interaktif, dan tautan eksternal.
-* **Judul Section:** `VIDEOGRAFI.`
-* **Daftar Proyek Video:**
-  1. **JERAT MAYA**
-     * *Thumbnail:* Piala penghargaan emas dengan latar biru dan judul "Jerat Maya" (diambil dari YouTube).
-     * *Aksi:* Tombol `"Tonton Video"` membuka modal berisi embed YouTube `https://youtu.be/N-cwhYQEKPs`, plus tautan eksternal ke YouTube.
-  2. **CAGAR BUDAYA MUSEUM BATUBARA (Museum Batu Bara Teluk Bayur)**
-     * *Thumbnail:* Fasad bangunan Museum Batu Bara Teluk Bayur dengan plang nama "KOTA TUA - Museum Batu Bara Teluk Bayur" (diambil dari YouTube).
-     * *Aksi:* Tombol `"Tonton Video"` membuka modal berisi embed YouTube `https://youtu.be/TUP6mygV3mg`, plus tautan eksternal ke YouTube.
-
-### H. Halaman Album Fotografi & Videografi (`/album/fotografi` & `/album/videografi`)
+### F. Halaman Album Fotografi & Videografi (`/album/fotografi` & `/album/videografi`)
 * **Rute Publik:** `/album/fotografi` (Album 01) dan `/album/videografi` (Album 02), dibuka dari kedua kartu Keahlian. `vercel.json` me-rewrite `/album/:path*` ke `/index.html` agar URL dapat diakses dan di-refresh langsung di Vercel; rute album yang tidak dikenal menampilkan halaman 404 dengan tautan kembali.
 * **Navigasi & Scroll:** Di halaman album, Navbar menampilkan tautan `Beranda`, `Fotografi`, `Videografi` (aktif dengan garis biru), dan tombol `Kembali ke Keahlian` (`/#keahlian`); menu seluler menampilkan daftar yang sama. Scroll-spy hanya aktif di beranda. Halaman album memakai scroll normal (kelas `html.album-route` menonaktifkan scroll snap per layar), dan setiap perpindahan rute menggulir ke atas serta memfokuskan konten utama.
 * **Hero Album:** Breadcrumb `Portofolio. / Album / <Kategori>`, pil label `Album 01 — Fotografi` / `Album 02 — Videografi`, judul besar `FOTOGRAFI.` / `VIDEOGRAFI.`, garis aksen biru, paragraf deskripsi, dua tombol (`Kembali ke Keahlian` dan tautan ke album lainnya), serta panel meta berisi jumlah karya, kategori/platform, dan rentang slot album (`alfg01–alfg20` / `alvd01–alvd20`).
 * **Album Fotografi (`/album/fotografi`):**
   * File foto dibaca otomatis dari `public/assets/alfg01`–`alfg20` (`.jpg`, `.jpeg`, `.png`, `.webp`) melalui plugin Vite `virtual:album-assets`; metadata kurasi tersimpan di `ALBUM_PHOTO_META`.
   * Grid rapi berbingkai putih dengan rasio `4:3`, badge slot `alfg01`–`alfg20`, label kategori dan judul pada scrim bawah, tombol perbesar, filter kategori (`Semua`, `Portrait & Arsitektur`, `Alam & Detail`, `Lanskap Berau`, `Human Interest`), empty state bila belum ada foto, dan `LightboxModal` (navigasi panah kiri/kanan, Escape, fokus kembali ke kartu).
-  * Karya saat ini: `alfg01`–`alfg04` (karya yang sama dengan `fg1`–`fg4`).
+  * Karya saat ini: `alfg01`–`alfg04`.
 * **Album Videografi (`/album/videografi`):**
   * Daftar video memakai penomoran slot `alvd01`–`alvd20` di `ALBUM_VIDEOGRAPHY`; tidak ada file MP4 lokal, semua video diputar lewat embed YouTube.
   * Kartu video berbingkai putih `aspect-video` dengan thumbnail YouTube (fallback `hqdefault`), badge slot `alvd01`/`alvd02`, tombol putar, judul, deskripsi, tombol `Tonton Video` (membuka `VideoModal`), dan tautan `Buka di YouTube`.
@@ -128,7 +108,7 @@ Gunakan kombinasi font modern *sans-serif* yang tegas untuk judul dan bersih unt
 * **Penutup Album:** Kartu CTA `Album Lainnya` untuk berpindah antara Fotografi ↔ Videografi, tombol `Kembali ke Keahlian`, dan footer identitas.
 * **Responsif & Aksesibilitas:** Target sentuh minimal `44px`, fokus keyboard terlihat, `prefers-reduced-motion` dihormati lewat `MotionConfig reducedMotion="user"` dan media query CSS, tanpa overflow horizontal pada lebar 320–1440px.
 
-### I. Kontak & Footer (`#kontak`)
+### G. Kontak & Footer (`#kontak`)
 * **Layout:** Grid 2 kolom (Kiri: Foto *split-frame* perahu nelayan/warga di laut biru; Kanan: Informasi kontak).
 * **Konten Teks (Kanan):**
   * Judul: `KONTAK.`
@@ -149,13 +129,12 @@ Gunakan kombinasi font modern *sans-serif* yang tegas untuk judul dan bersih unt
   * `AboutSection.jsx`
   * `BackgroundSection.jsx`
   * `SkillsSection.jsx`
-  * `PhotographyGallery.jsx` (termasuk `LightboxModal.jsx`)
-  * `VideographySection.jsx` (termasuk `VideoModal.jsx`)
   * `ContactSection.jsx`
   * `src/pages/PhotographyAlbum.jsx` (halaman `/album/fotografi`)
   * `src/pages/VideographyAlbum.jsx` (halaman `/album/videografi`)
   * `src/pages/NotFoundPage.jsx` (halaman 404 untuk rute album tak dikenal)
   * `src/components/AlbumHero.jsx` & `AlbumOutro.jsx` (kerangka halaman album)
+  * `src/components/LightboxModal.jsx` & `VideoModal.jsx` (lightbox foto & pemutar video album)
   * `src/lib/router.jsx` (router ringan berbasis History API: `Link`, `navigate`, `useLocation`, `resolveRoute`)
 * **Deploy:** `vite.config.js` memakai `base: '/'` dan plugin `virtual:album-assets`; `vercel.json` menangani rewrite rute album ke `index.html`.
 
@@ -164,4 +143,4 @@ Gunakan kombinasi font modern *sans-serif* yang tegas untuk judul dan bersih unt
 ## 7. Prompt Siap Pakai untuk AI Code Generator
 Salin dan tempel *prompt* di bawah ini bersama file `DESIGN.md` ini saat meminta AI membuatkan kode React:
 
-> *"Buatkan website portofolio responsif dalam satu aplikasi React (menggunakan Tailwind CSS dan Lucide Icons) berdasarkan seluruh spesifikasi konten, palet warna, tipografi, dan tata letak di dalam `DESIGN.md`. Pastikan setiap foto dan thumbnail video memiliki ciri khas bingkai putih melengkung (`border-2 border-white rounded-2xl`) di atas latar belakang gelap (`#141414`), lengkapi galeri fotografi dengan fitur Lightbox modal saat diklik, dan buat tautan kontak (Email, Instagram) serta tombol video berfungsi secara interaktif. Gunakan placeholder gambar berkualitas tinggi dari Unsplash yang sesuai dengan deskripsi masing-masing foto di `DESIGN.md` agar siap saya ganti dengan aset asli saya."*
+> *"Buatkan website portofolio responsif dalam satu aplikasi React (menggunakan Tailwind CSS dan Lucide Icons) berdasarkan seluruh spesifikasi konten, palet warna, tipografi, dan tata letak di dalam `DESIGN.md`. Pastikan setiap foto dan thumbnail video memiliki ciri khas bingkai putih melengkung (`border-2 border-white rounded-2xl`) di atas latar belakang gelap (`#141414`), sediakan halaman album `/album/fotografi` dengan Lightbox modal dan `/album/videografi` dengan pemutar embed YouTube, serta buat tautan kontak (Email, Instagram) berfungsi secara interaktif. Gunakan placeholder gambar berkualitas tinggi dari Unsplash yang sesuai dengan deskripsi masing-masing foto di `DESIGN.md` agar siap saya ganti dengan aset asli saya."*

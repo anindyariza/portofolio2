@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { HERO_DATA } from '../data/portfolioData';
 import { EASE_OUT } from '../lib/motion';
+import { Link } from '../lib/router';
 
 const heroTextContainer = {
   hidden: {},
@@ -93,12 +94,12 @@ export function HeroSection() {
           variants={heroTextItem}
           className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:mt-10 sm:gap-4"
         >
-          <a
-            href="#fotografi"
+          <Link
+            to="/album/fotografi"
             className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#FFFFFF] px-5 sm:px-6 py-3 text-sm font-semibold text-[#141414] hover:bg-[#E5E5E5] hover:-translate-y-0.5 active:scale-[0.99] transition-all duration-200"
           >
             Lihat Karya
-          </a>
+          </Link>
           <a
             href="#kontak"
             className="inline-flex min-h-[44px] items-center justify-center rounded-xl border-2 border-white/85 bg-[#141414]/80 px-5 sm:px-6 py-3 text-sm font-semibold text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#141414] hover:-translate-y-0.5 active:scale-[0.99] transition-all duration-200"
