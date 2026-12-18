@@ -91,6 +91,7 @@ Gunakan kombinasi font modern *sans-serif* yang tegas untuk judul dan bersih unt
   * Badge/Brand Gear: **Canon** (tampilkan ikon/badge kamera Canon).
   * **Card 1 — FOTOGRAFI:** *"Mampu menghasilkan foto-foto dengan komposisi, angle, dan pencahayaan yang tepat sehingga mendukung kebutuhan dokumentasi dan publikasi."*
   * **Card 2 — VIDEOGRAFI:** *"Mampu melakukan proses shooting video, mulai dari perencanaan, pengambilan gambar, hingga menghasilkan footage yang berkualitas."*
+  * **Gaya Kartu (Diperbarui):** Kedua kartu memakai bingkai putih seragam (`border-2 border-white/90`, radius `16px`, latar `#1E1E1E`) tanpa offset atau border asimetris, dan masing-masing merupakan tautan ke halaman album: `Buka Album FOTOGRAFI` → `/album/fotografi` dan `Buka Album VIDEOGRAFI` → `/album/videografi` dengan ikon panah. Saat hover/fokus, border berubah menjadi aksen biru `#3B82F6`.
 
 ### F. Galeri Fotografi (`#fotografi`)
 * **Layout:** *Bento Grid* / *Asymmetric Masonry Grid* dengan bingkai putih (`border-2 border-white rounded-2xl`), dilengkapi fitur **Lightbox Modal** saat foto diklik untuk melihat ukuran penuh.
@@ -112,7 +113,22 @@ Gunakan kombinasi font modern *sans-serif* yang tegas untuk judul dan bersih unt
      * *Thumbnail:* Fasad bangunan Museum Batu Bara Teluk Bayur dengan plang nama "KOTA TUA - Museum Batu Bara Teluk Bayur" (diambil dari YouTube).
      * *Aksi:* Tombol `"Tonton Video"` membuka modal berisi embed YouTube `https://youtu.be/TUP6mygV3mg`, plus tautan eksternal ke YouTube.
 
-### H. Kontak & Footer (`#kontak`)
+### H. Halaman Album Fotografi & Videografi (`/album/fotografi` & `/album/videografi`)
+* **Rute Publik:** `/album/fotografi` (Album 01) dan `/album/videografi` (Album 02), dibuka dari kedua kartu Keahlian. `vercel.json` me-rewrite `/album/:path*` ke `/index.html` agar URL dapat diakses dan di-refresh langsung di Vercel; rute album yang tidak dikenal menampilkan halaman 404 dengan tautan kembali.
+* **Navigasi & Scroll:** Di halaman album, Navbar menampilkan tautan `Beranda`, `Fotografi`, `Videografi` (aktif dengan garis biru), dan tombol `Kembali ke Keahlian` (`/#keahlian`); menu seluler menampilkan daftar yang sama. Scroll-spy hanya aktif di beranda. Halaman album memakai scroll normal (kelas `html.album-route` menonaktifkan scroll snap per layar), dan setiap perpindahan rute menggulir ke atas serta memfokuskan konten utama.
+* **Hero Album:** Breadcrumb `Portofolio. / Album / <Kategori>`, pil label `Album 01 — Fotografi` / `Album 02 — Videografi`, judul besar `FOTOGRAFI.` / `VIDEOGRAFI.`, garis aksen biru, paragraf deskripsi, dua tombol (`Kembali ke Keahlian` dan tautan ke album lainnya), serta panel meta berisi jumlah karya, kategori/platform, dan rentang slot album (`alfg01–alfg20` / `alvd01–alvd20`).
+* **Album Fotografi (`/album/fotografi`):**
+  * File foto dibaca otomatis dari `public/assets/alfg01`–`alfg20` (`.jpg`, `.jpeg`, `.png`, `.webp`) melalui plugin Vite `virtual:album-assets`; metadata kurasi tersimpan di `ALBUM_PHOTO_META`.
+  * Grid rapi berbingkai putih dengan rasio `4:3`, badge slot `alfg01`–`alfg20`, label kategori dan judul pada scrim bawah, tombol perbesar, filter kategori (`Semua`, `Portrait & Arsitektur`, `Alam & Detail`, `Lanskap Berau`, `Human Interest`), empty state bila belum ada foto, dan `LightboxModal` (navigasi panah kiri/kanan, Escape, fokus kembali ke kartu).
+  * Karya saat ini: `alfg01`–`alfg04` (karya yang sama dengan `fg1`–`fg4`).
+* **Album Videografi (`/album/videografi`):**
+  * Daftar video memakai penomoran slot `alvd01`–`alvd20` di `ALBUM_VIDEOGRAPHY`; tidak ada file MP4 lokal, semua video diputar lewat embed YouTube.
+  * Kartu video berbingkai putih `aspect-video` dengan thumbnail YouTube (fallback `hqdefault`), badge slot `alvd01`/`alvd02`, tombol putar, judul, deskripsi, tombol `Tonton Video` (membuka `VideoModal`), dan tautan `Buka di YouTube`.
+  * Karya saat ini: `alvd01` Jerat Maya, `alvd02` Cagar Budaya Museum Batu Bara.
+* **Penutup Album:** Kartu CTA `Album Lainnya` untuk berpindah antara Fotografi ↔ Videografi, tombol `Kembali ke Keahlian`, dan footer identitas.
+* **Responsif & Aksesibilitas:** Target sentuh minimal `44px`, fokus keyboard terlihat, `prefers-reduced-motion` dihormati lewat `MotionConfig reducedMotion="user"` dan media query CSS, tanpa overflow horizontal pada lebar 320–1440px.
+
+### I. Kontak & Footer (`#kontak`)
 * **Layout:** Grid 2 kolom (Kiri: Foto *split-frame* perahu nelayan/warga di laut biru; Kanan: Informasi kontak).
 * **Konten Teks (Kanan):**
   * Judul: `KONTAK.`
@@ -136,6 +152,12 @@ Gunakan kombinasi font modern *sans-serif* yang tegas untuk judul dan bersih unt
   * `PhotographyGallery.jsx` (termasuk `LightboxModal.jsx`)
   * `VideographySection.jsx` (termasuk `VideoModal.jsx`)
   * `ContactSection.jsx`
+  * `src/pages/PhotographyAlbum.jsx` (halaman `/album/fotografi`)
+  * `src/pages/VideographyAlbum.jsx` (halaman `/album/videografi`)
+  * `src/pages/NotFoundPage.jsx` (halaman 404 untuk rute album tak dikenal)
+  * `src/components/AlbumHero.jsx` & `AlbumOutro.jsx` (kerangka halaman album)
+  * `src/lib/router.jsx` (router ringan berbasis History API: `Link`, `navigate`, `useLocation`, `resolveRoute`)
+* **Deploy:** `vite.config.js` memakai `base: '/'` dan plugin `virtual:album-assets`; `vercel.json` menangani rewrite rute album ke `index.html`.
 
 ---
 

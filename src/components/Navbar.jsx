@@ -1,15 +1,30 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import { ArrowLeft, Menu, X } from 'lucide-react';
 import { NAV_LINKS } from '../data/portfolioData';
 import { EASE_OUT } from '../lib/motion';
+import { navigate, resolveRoute, useLocation } from '../lib/router';
+
+const ALBUM_NAV_LINKS = [
+  { label: 'Beranda', to: '/', match: 'home' },
+  { label: 'Fotografi', to: '/album/fotografi', match: 'album-fotografi' },
+  { label: 'Videografi', to: '/album/videografi', match: 'album-videografi' },
+];
+
+const BACK_TO_SKILLS = '/#keahlian';
 
 export function Navbar() {
+  const location = useLocation();
+  const route = resolveRoute(location.pathname);
+  const isHome = route.name === 'home';
+  const isAlbum = route.name === 'album-fotografi' || route.name === 'album-videografi';
+
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeHref, setActiveHref] = useState('#home');
   const toggleBtnRef = useRef(null);
-  const pendingHrefRef = useRef(null);
+  const pendingHashRef = useRef(null);
+  const pendingRouteRef = useRef(null);
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
@@ -21,7 +36,19 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // Tutup menu saat rute berubah (mis. tombol back browser).
   useEffect(() => {
+    pendingHashRef.current = null;
+    pendingRouteRef.current = null;
+    setMenuOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (!isHome) {
+      setActiveHref('#home');
+      return undefined;
+    }
+
     const sectionIds = ['home', ...NAV_LINKS.map((item) => item.href.replace('#', ''))];
     let frame = null;
 
@@ -58,12 +85,14 @@ export function Navbar() {
       window.removeEventListener('resize', onScroll);
       if (frame !== null) window.cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [isHome]);
 
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!menuOpen) return undefined;
     const onKeyDown = (event) => {
       if (event.key === 'Escape') {
+        pendingHashRef.current = null;
+        pendingRouteRef.current = null;
         setMenuOpen(false);
         toggleBtnRef.current?.focus();
       }
@@ -73,26 +102,56 @@ export function Navbar() {
   }, [menuOpen]);
 
   const handleToggleMenu = () => {
-    if (!menuOpen) pendingHrefRef.current = null;
+    if (!menuOpen) {
+      pendingHashRef.current = null;
+      pendingRouteRef.current = null;
+    }
     setMenuOpen((prev) => !prev);
   };
 
-  const handleLinkClick = (event, href) => {
+  // Anchor bagian di beranda: desktop memakai perilaku native, menu seluler menunggu animasi tutup.
+  const handleHomeHashClick = (event, href) => {
     if (!menuOpen) return;
     event.preventDefault();
 
     const target = document.getElementById(href.replace('#', ''));
     if (target) {
-      pendingHrefRef.current = href;
+      pendingHashRef.current = href;
+      pendingRouteRef.current = null;
       window.history.pushState(null, '', href);
     }
     setMenuOpen(false);
   };
 
+  // Navigasi ke beranda/album selalu lewat router agar tidak memuat ulang halaman.
+  const handleRouteClick = (event, to) => {
+    if (event.defaultPrevented) return;
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    event.preventDefault();
+
+    if (menuOpen) {
+      pendingHashRef.current = null;
+      pendingRouteRef.current = to;
+      setMenuOpen(false);
+      return;
+    }
+
+    navigate(to);
+  };
+
   const handleMenuExitComplete = () => {
-    const href = pendingHrefRef.current;
+    const routeTo = pendingRouteRef.current;
+    if (routeTo) {
+      pendingRouteRef.current = null;
+      navigate(routeTo);
+      return;
+    }
+
+    const href = pendingHashRef.current;
     if (!href) return;
-    pendingHrefRef.current = null;
+    pendingHashRef.current = null;
 
     const target = document.getElementById(href.replace('#', ''));
     target?.scrollIntoView({
@@ -100,6 +159,31 @@ export function Navbar() {
       block: 'start',
     });
   };
+
+  const getMobileItemProps = (index) => ({
+    initial: prefersReducedMotion ? false : { opacity: 0, x: -10 },
+    animate: { opacity: 1, x: 0 },
+    transition: {
+      duration: 0.22,
+      delay: prefersReducedMotion ? 0 : index * 0.03,
+      ease: EASE_OUT,
+    },
+  });
+
+  const brandContent = (
+    <>
+      <span className="shrink-0 font-display font-extrabold tracking-tight text-sm sm:text-base">
+        Portofolio.
+      </span>
+      <span className="shrink-0 text-[#9A9A9A]" aria-hidden="true">
+        /
+      </span>
+      <span className="truncate font-normal text-[#CCCCCC]">Anindya Riza Al-Fath</span>
+    </>
+  );
+
+  const brandClassName =
+    'inline-flex min-h-[44px] min-w-0 items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-[#FFFFFF] hover:text-[#CCCCCC] transition-colors';
 
   return (
     <motion.header
@@ -113,44 +197,88 @@ export function Navbar() {
       }`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 py-3">
-        <a
-          href="#home"
-          onClick={(event) => handleLinkClick(event, '#home')}
-          className="inline-flex min-h-[44px] min-w-0 items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-[#FFFFFF] hover:text-[#CCCCCC] transition-colors"
-        >
-          <span className="shrink-0 font-display font-extrabold tracking-tight text-sm sm:text-base">
-            Portofolio.
-          </span>
-          <span className="shrink-0 text-[#9A9A9A]" aria-hidden="true">
-            /
-          </span>
-          <span className="truncate font-normal text-[#CCCCCC]">Anindya Riza Al-Fath</span>
-        </a>
+        {isHome ? (
+          <a
+            href="#home"
+            onClick={(event) => handleHomeHashClick(event, '#home')}
+            className={brandClassName}
+          >
+            {brandContent}
+          </a>
+        ) : (
+          <a
+            href="/"
+            onClick={(event) => handleRouteClick(event, '/')}
+            className={brandClassName}
+            aria-label="Portofolio. Anindya Riza Al-Fath — kembali ke beranda"
+          >
+            {brandContent}
+          </a>
+        )}
 
         <nav aria-label="Navigasi utama" className="hidden lg:flex items-center gap-1 lg:gap-2">
-          {NAV_LINKS.map((item) => {
-            const isActive = activeHref === item.href;
+          {isHome
+            ? NAV_LINKS.map((item) => {
+                const isActive = activeHref === item.href;
 
-            return (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={(event) => handleLinkClick(event, item.href)}
-                aria-current={isActive ? 'location' : undefined}
-                className={`group relative inline-flex min-h-[44px] items-center px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
-                  isActive ? 'text-[#FFFFFF]' : 'text-[#CCCCCC] hover:text-[#FFFFFF]'
-                }`}
-              >
-                {item.label}
-                <span
-                  aria-hidden="true"
-                  className={`pointer-events-none absolute inset-x-3 bottom-1.5 h-[2px] origin-left rounded-full bg-[#3B82F6] transition-transform duration-300 ${
-                    isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-                  }`}
-                />
-              </a>
-            );
-          })}
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={(event) => handleHomeHashClick(event, item.href)}
+                    aria-current={isActive ? 'location' : undefined}
+                    className={`group relative inline-flex min-h-[44px] items-center px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
+                      isActive
+                        ? 'text-[#FFFFFF]'
+                        : 'text-[#CCCCCC] hover:text-[#FFFFFF]'
+                    }`}
+                  >
+                    {item.label}
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute inset-x-3 bottom-1.5 h-[2px] origin-left rounded-full bg-[#3B82F6] transition-transform duration-300 ${
+                        isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                      }`}
+                    />
+                  </a>
+                );
+              })
+            : ALBUM_NAV_LINKS.map((item) => {
+                const isActive = route.name === item.match;
+
+                return (
+                  <a
+                    key={item.to}
+                    href={item.to}
+                    onClick={(event) => handleRouteClick(event, item.to)}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`group relative inline-flex min-h-[44px] items-center px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
+                      isActive
+                        ? 'text-[#FFFFFF]'
+                        : 'text-[#CCCCCC] hover:text-[#FFFFFF]'
+                    }`}
+                  >
+                    {item.label}
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute inset-x-3 bottom-1.5 h-[2px] origin-left rounded-full bg-[#3B82F6] transition-transform duration-300 ${
+                        isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                      }`}
+                    />
+                  </a>
+                );
+              })}
+
+          {!isHome && isAlbum && (
+            <a
+              href={BACK_TO_SKILLS}
+              onClick={(event) => handleRouteClick(event, BACK_TO_SKILLS)}
+              className="ml-2 inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/25 bg-[#1E1E1E] px-3.5 py-2 text-sm font-medium text-[#FFFFFF] transition-colors hover:border-white hover:bg-[#2A2A2A]"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              <span>Kembali ke Keahlian</span>
+            </a>
+          )}
         </nav>
 
         <button
@@ -211,35 +339,67 @@ export function Navbar() {
           >
             <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto px-4 py-4">
               <ul className="flex flex-col gap-1">
-                {NAV_LINKS.map((item, index) => {
-                  const isActive = activeHref === item.href;
+                {isHome
+                  ? NAV_LINKS.map((item, index) => {
+                      const isActive = activeHref === item.href;
 
-                  return (
-                    <motion.li
-                      key={item.href}
-                      initial={prefersReducedMotion ? false : { opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{
-                        duration: 0.22,
-                        delay: prefersReducedMotion ? 0 : index * 0.03,
-                        ease: EASE_OUT,
-                      }}
-                    >
-                      <a
-                        href={item.href}
-                        onClick={(event) => handleLinkClick(event, item.href)}
-                        aria-current={isActive ? 'location' : undefined}
-                        className={`flex min-h-[44px] items-center rounded-lg px-3 py-2.5 text-base font-medium transition-colors ${
-                          isActive
-                            ? 'bg-[#1E1E1E] text-[#FFFFFF]'
-                            : 'text-[#CCCCCC] hover:bg-[#1E1E1E] hover:text-[#FFFFFF] active:bg-[#262626]'
-                        }`}
-                      >
-                        {item.label}
-                      </a>
-                    </motion.li>
-                  );
-                })}
+                      return (
+                        <motion.li key={item.href} {...getMobileItemProps(index)}>
+                          <a
+                            href={item.href}
+                            onClick={(event) => handleHomeHashClick(event, item.href)}
+                            aria-current={isActive ? 'location' : undefined}
+                            className={`flex min-h-[44px] items-center rounded-lg px-3 py-2.5 text-base font-medium transition-colors ${
+                              isActive
+                                ? 'bg-[#1E1E1E] text-[#FFFFFF]'
+                                : 'text-[#CCCCCC] hover:bg-[#1E1E1E] hover:text-[#FFFFFF] active:bg-[#262626]'
+                            }`}
+                          >
+                            {item.label}
+                          </a>
+                        </motion.li>
+                      );
+                    })
+                  : (
+                    <>
+                      {ALBUM_NAV_LINKS.map((item, index) => {
+                        const isActive = route.name === item.match;
+
+                        return (
+                          <motion.li key={item.to} {...getMobileItemProps(index)}>
+                            <a
+                              href={item.to}
+                              onClick={(event) => handleRouteClick(event, item.to)}
+                              aria-current={isActive ? 'page' : undefined}
+                              className={`flex min-h-[44px] items-center rounded-lg px-3 py-2.5 text-base font-medium transition-colors ${
+                                isActive
+                                  ? 'bg-[#1E1E1E] text-[#FFFFFF]'
+                                  : 'text-[#CCCCCC] hover:bg-[#1E1E1E] hover:text-[#FFFFFF] active:bg-[#262626]'
+                              }`}
+                            >
+                              {item.label}
+                            </a>
+                          </motion.li>
+                        );
+                      })}
+
+                      {isAlbum && (
+                        <motion.li
+                          key="back-to-skills"
+                          {...getMobileItemProps(ALBUM_NAV_LINKS.length)}
+                        >
+                          <a
+                            href={BACK_TO_SKILLS}
+                            onClick={(event) => handleRouteClick(event, BACK_TO_SKILLS)}
+                            className="flex min-h-[44px] items-center gap-2 rounded-lg px-3 py-2.5 text-base font-medium text-[#CCCCCC] transition-colors hover:bg-[#1E1E1E] hover:text-[#FFFFFF] active:bg-[#262626]"
+                          >
+                            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                            Kembali ke Keahlian
+                          </a>
+                        </motion.li>
+                      )}
+                    </>
+                  )}
               </ul>
             </div>
           </motion.nav>

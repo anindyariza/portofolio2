@@ -27,6 +27,11 @@
     }
   }
 
+  /* Halaman album memakai scroll normal, bukan snap per layar penuh */
+  html.album-route {
+    scroll-snap-type: none;
+  }
+
   /* Base-layer pointer affordance (R-39) */
   a[href],
   button,

@@ -1,8 +1,9 @@
 import { motion } from 'framer-motion';
-import { Camera, Film } from 'lucide-react';
+import { ArrowUpRight, Camera, Film } from 'lucide-react';
 import { SKILLS_DATA } from '../data/portfolioData';
 import { SectionHeader } from './SectionHeader';
 import { revealContainer, revealItem, revealScale } from '../lib/motion';
+import { Link } from '../lib/router';
 
 function VintageGearIllustration() {
   return (
@@ -184,36 +185,44 @@ export function SkillsSection() {
             <span className="text-xs text-[#CCCCCC]">{SKILLS_DATA.gearNote}</span>
           </motion.div>
 
-          {/* Two intentionally differentiated capability blocks (R-14) */}
+          {/* Dua kartu keahlian dengan bingkai putih seragam, masing-masing membuka album */}
           <div className="mt-7 space-y-4 sm:mt-8 sm:space-y-5">
-            {SKILLS_DATA.items.map((skill, index) => {
+            {SKILLS_DATA.items.map((skill) => {
               const Icon = skill.id === 'fotografi' ? Camera : Film;
-              const isPrimary = index === 0;
 
               return (
-                <motion.article
-                  key={skill.id}
-                  variants={revealItem}
-                  className={
-                    isPrimary
-                      ? 'rounded-2xl border-2 border-white/90 bg-[#1E1E1E] p-5 sm:p-7 transition-colors duration-300'
-                      : 'rounded-2xl border border-white/25 bg-[#141414] p-5 sm:ml-6 sm:p-6 transition-colors duration-300 hover:border-white/45'
-                  }
-                >
-                  <div className="group flex items-start gap-4">
-                    <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/20 bg-[#141414] text-[#FFFFFF] transition-all duration-300 group-hover:scale-105 group-hover:border-white/50">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
+                <motion.div key={skill.id} variants={revealItem} className="min-w-0">
+                  <Link
+                    to={skill.albumPath}
+                    className="group flex h-full flex-col rounded-2xl border-2 border-white/90 bg-[#1E1E1E] p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#3B82F6] hover:bg-[#222222] active:translate-y-0 sm:p-6"
+                  >
+                    <div className="flex items-start gap-4">
+                      <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/20 bg-[#141414] text-[#FFFFFF] transition-all duration-300 group-hover:scale-105 group-hover:border-white/50">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <div className="min-w-0">
+                        <h3 className="font-display text-lg font-extrabold uppercase tracking-tight text-[#FFFFFF] sm:text-xl">
+                          {skill.title}
+                        </h3>
+                        <p className="mt-2 font-sans text-sm leading-[1.65] text-[#CCCCCC] sm:text-base">
+                          {skill.description}
+                        </p>
+                      </div>
                     </div>
-                    <div className="min-w-0">
-                      <h3 className="font-display text-lg sm:text-xl font-extrabold uppercase tracking-tight text-[#FFFFFF]">
-                        {skill.title}
-                      </h3>
-                      <p className="mt-2 font-sans text-sm sm:text-base leading-[1.65] text-[#CCCCCC]">
-                        {skill.description}
-                      </p>
+
+                    <div className="mt-4 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
+                      <span className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#CCCCCC] transition-colors group-hover:text-[#FFFFFF] sm:text-sm">
+                        Buka Album {skill.title}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/25 bg-[#141414] text-[#FFFFFF] transition-colors duration-300 group-hover:border-[#3B82F6] group-hover:text-[#3B82F6]"
+                      >
+                        <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </span>
                     </div>
-                  </div>
-                </motion.article>
+                  </Link>
+                </motion.div>
               );
             })}
           </div>

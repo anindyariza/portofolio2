@@ -1,5 +1,7 @@
-// Aset lokal disimpan di folder public/assets/ dan diakses lewat BASE_URL
-// agar tetap berjalan saat di-deploy di subfolder (mis. GitHub Pages).
+import albumAssets from 'virtual:album-assets';
+
+// Aset lokal disimpan di folder public/assets/ dan diakses lewat BASE_URL.
+// Situs di-deploy di root domain (Vercel), sehingga BASE_URL bernilai '/'.
 const asset = (filename) => `${import.meta.env.BASE_URL}assets/${filename}`;
 
 // Thumbnail resmi YouTube; dipakai sebagai pratinjau kartu videografi.
@@ -92,12 +94,14 @@ export const SKILLS_DATA = {
       title: 'FOTOGRAFI',
       description:
         'Mampu menghasilkan foto-foto dengan komposisi, angle, dan pencahayaan yang tepat sehingga mendukung kebutuhan dokumentasi dan publikasi.',
+      albumPath: '/album/fotografi',
     },
     {
       id: 'videografi',
       title: 'VIDEOGRAFI',
       description:
         'Mampu melakukan proses shooting video, mulai dari perencanaan, pengambilan gambar, hingga menghasilkan footage yang berkualitas.',
+      albumPath: '/album/videografi',
     },
   ],
 };
@@ -157,6 +161,43 @@ export const PHOTOGRAPHY_WORKS = [
   },
 ];
 
+const pickPhotoAlbumMeta = ({ title, category, description, alt, width, height }) => ({
+  title,
+  category,
+  description,
+  alt,
+  width,
+  height,
+});
+
+// Metadata kurasi untuk slot album fotografi. File dibaca otomatis dari
+// public/assets/alfg01.jpg–alfg20.jpg; slot tanpa metadata memakai teks default.
+export const ALBUM_PHOTO_META = {
+  alfg01: pickPhotoAlbumMeta(PHOTOGRAPHY_WORKS[0]),
+  alfg02: pickPhotoAlbumMeta(PHOTOGRAPHY_WORKS[1]),
+  alfg03: pickPhotoAlbumMeta(PHOTOGRAPHY_WORKS[2]),
+  alfg04: pickPhotoAlbumMeta(PHOTOGRAPHY_WORKS[3]),
+};
+
+export const ALBUM_PHOTOGRAPHY = albumAssets.map(({ slot, file }) => {
+  const curated = ALBUM_PHOTO_META[slot];
+  const slotNumber = slot.slice(4);
+
+  return {
+    id: slot,
+    slot,
+    title: curated?.title ?? `Karya Fotografi ${slotNumber}`,
+    category: curated?.category ?? 'Album Fotografi',
+    description:
+      curated?.description ??
+      'Karya fotografi dari album pilihan Anindya Riza Al-Fath.',
+    alt: curated?.alt ?? `Karya fotografi album ${slot}`,
+    src: asset(file),
+    width: curated?.width ?? 1600,
+    height: curated?.height ?? 1200,
+  };
+});
+
 export const VIDEOGRAPHY_WORKS = [
   {
     id: 'jerat-maya',
@@ -186,6 +227,14 @@ export const VIDEOGRAPHY_WORKS = [
     thumbnailAlt: 'Pratinjau video Cagar Budaya Museum Batu Bara Teluk Bayur',
     accentTint: 'from-[#141414]/65 via-[#141414]/25 to-[#141414]/85',
   },
+];
+
+// Album videografi memakai penomoran slot alvd01–alvd20. Video tetap diputar
+// lewat embed YouTube (tanpa file MP4 lokal); tambahkan entri baru dengan pola
+// properti yang sama seperti VIDEOGRAPHY_WORKS.
+export const ALBUM_VIDEOGRAPHY = [
+  { ...VIDEOGRAPHY_WORKS[0], id: 'alvd01', slot: 'alvd01' },
+  { ...VIDEOGRAPHY_WORKS[1], id: 'alvd02', slot: 'alvd02' },
 ];
 
 export const CONTACT_DATA = {

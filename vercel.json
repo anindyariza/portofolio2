@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/album/:path*",
+      "destination": "/index.html"
+    }
+  ]
+}
