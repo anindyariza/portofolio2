@@ -20,7 +20,7 @@ const ROUTE_META = {
   'album-fotografi': {
     title: 'Album Fotografi. | Anindya Riza Al-Fath',
     description:
-      'Album fotografi Anindya Riza Al-Fath — kumpulan karya potret arsitektur, detail alam, lanskap, dan human interest.',
+      'Album fotografi Anindya Riza Al-Fath — kumpulan karya potret arsitektur, detail alam, lanskap pantai, satwa, dan aviasi.',
   },
   'album-videografi': {
     title: 'Album Videografi. | Anindya Riza Al-Fath',

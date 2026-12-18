@@ -127,7 +127,7 @@ export const ALBUM_PHOTO_META = {
   },
   alfg03: {
     title: 'Landscape / Nature Spot',
-    category: 'Lanskap Berau',
+    category: 'Lanskap & Pantai',
     description:
       'Dermaga kayu di tepi perairan danau jernih yang dikelilingi vegetasi hutan lebat (Labuan Cermin / Berau).',
     alt: 'Karya fotografi dermaga kayu di danau jernih yang dikelilingi hutan lebat',
@@ -140,6 +140,78 @@ export const ALBUM_PHOTO_META = {
     description:
       'Perahu kayu kecil di perairan tenang dengan pantulan cahaya keemasan senja.',
     alt: 'Karya fotografi perahu kayu di perairan tenang dengan pantulan cahaya keemasan senja',
+    width: 1600,
+    height: 1200,
+  },
+  alfg05: {
+    title: 'Batik Air in Flight',
+    category: 'Aviasi',
+    description:
+      'Pesawat Batik Air melintas di langit biru cerah, memperlihatkan livery batik yang khas pada badan dan ekornya.',
+    alt: 'Pesawat Batik Air terbang di langit biru cerah',
+    width: 1600,
+    height: 1200,
+  },
+  alfg06: {
+    title: 'Water Salute for Sriwijaya Air',
+    category: 'Aviasi',
+    description:
+      'Water salute dari kendaraan pemadam kebakaran bandara menyambut pesawat Sriwijaya Air, dengan menara ATC dan perbukitan hijau di latar belakang.',
+    alt: 'Pesawat Sriwijaya Air disemprot water salute oleh kendaraan pemadam kebakaran bandara',
+    width: 1600,
+    height: 1200,
+  },
+  alfg07: {
+    title: 'Lunar Surface Detail',
+    category: 'Alam & Detail',
+    description:
+      'Detail permukaan Bulan yang menampilkan kawah, mare gelap, dan tekstur permukaannya, diabadikan dari Bumi dengan lensa tele.',
+    alt: 'Foto detail permukaan Bulan dengan kawah dan area gelap',
+    width: 1600,
+    height: 1200,
+  },
+  alfg08: {
+    title: 'Sparrow on the Rooftop',
+    category: 'Satwa',
+    description:
+      'Burung gereja bertengger di tepi atap beton, dengan dedaunan hijau yang melebur menjadi bokeh hangat di belakangnya.',
+    alt: 'Burung gereja bertengger di tepi atap dengan latar bokeh hijau',
+    width: 1600,
+    height: 1200,
+  },
+  alfg09: {
+    title: 'Morning Glory in Dew',
+    category: 'Alam & Detail',
+    description:
+      'Bunga morning glory putih dengan gradasi ungu dan tetesan embun, ditangkap dari jarak dekat di bawah cahaya lembut.',
+    alt: 'Bunga morning glory putih dan ungu dengan tetesan embun',
+    width: 1600,
+    height: 1200,
+  },
+  alfg10: {
+    title: 'Golden Hour at the Shore',
+    category: 'Lanskap & Pantai',
+    description:
+      'Matahari terbenam di garis cakrawala, memantulkan cahaya keemasan di atas ombak dan siluet pohon kelapa di tepi pantai.',
+    alt: 'Matahari terbenam di pantai dengan siluet pohon kelapa dan pantulan cahaya di air',
+    width: 1600,
+    height: 1200,
+  },
+  alfg11: {
+    title: 'Lone Tree in the Sea',
+    category: 'Lanskap & Pantai',
+    description:
+      'Sebatang pohon berdiri kokoh di tengah perairan biru kehijauan, dikelilingi ombak kecil dan langit mendung yang tenang.',
+    alt: 'Pohon tunggal berdiri di tengah laut berwarna biru kehijauan',
+    width: 1600,
+    height: 1200,
+  },
+  alfg12: {
+    title: 'Songbird on Bamboo',
+    category: 'Satwa',
+    description:
+      'Burung kecil bertengger di ranting bambu, diapit dedaunan hijau dengan latar langit pucat yang bersih.',
+    alt: 'Burung kecil bertengger di ranting bambu di antara dedaunan hijau',
     width: 1600,
     height: 1200,
   },

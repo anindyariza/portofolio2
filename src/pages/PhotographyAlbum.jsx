@@ -118,7 +118,7 @@ export function PhotographyAlbum() {
         index="01"
         category="Fotografi"
         title="FOTOGRAFI."
-        description="Kumpulan karya fotografi pilihan Anindya Riza Al-Fath — dari potret arsitektur, detail alam, hingga momen manusia di tepian air. Klik salah satu foto untuk melihatnya dalam ukuran penuh."
+        description="Kumpulan karya fotografi pilihan Anindya Riza Al-Fath — dari potret arsitektur, detail alam, lanskap pantai, satwa, hingga momen aviasi dan langit malam. Klik salah satu foto untuk melihatnya dalam ukuran penuh."
         meta={photoMeta}
         otherAlbum={{ to: OTHER_ALBUM.to, label: 'Lihat Album Videografi' }}
       />

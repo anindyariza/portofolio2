@@ -22,15 +22,23 @@ Halaman album membaca file `alfg01`–`alfg20` di folder ini secara otomatis
 saat build. Beranda tidak lagi memiliki section galeri fotografi; seluruh karya
 foto ditampilkan di halaman album.
 
-| Slot     | File saat ini | Karya                               |
-| -------- | ------------- | ----------------------------------- |
-| `alfg01` | `alfg01.jpg`  | Architectural & Candid Portrait     |
-| `alfg02` | `alfg02.jpg`  | Golden Dew on Wild Grass            |
-| `alfg03` | `alfg03.jpg`  | Landscape / Nature Spot             |
-| `alfg04` | `alfg04.jpg`  | Human Interest & Water              |
+| Slot     | File saat ini | Karya                           |
+| -------- | ------------- | ------------------------------- |
+| `alfg01` | `alfg01.jpg`  | Architectural & Candid Portrait |
+| `alfg02` | `alfg02.jpg`  | Golden Dew on Wild Grass        |
+| `alfg03` | `alfg03.jpg`  | Landscape / Nature Spot         |
+| `alfg04` | `alfg04.jpg`  | Human Interest & Water          |
+| `alfg05` | `alfg05.jpg`  | Batik Air in Flight             |
+| `alfg06` | `alfg06.jpg`  | Water Salute for Sriwijaya Air  |
+| `alfg07` | `alfg07.jpg`  | Lunar Surface Detail            |
+| `alfg08` | `alfg08.jpg`  | Sparrow on the Rooftop          |
+| `alfg09` | `alfg09.jpg`  | Morning Glory in Dew            |
+| `alfg10` | `alfg10.jpg`  | Golden Hour at the Shore        |
+| `alfg11` | `alfg11.jpg`  | Lone Tree in the Sea            |
+| `alfg12` | `alfg12.jpg`  | Songbird on Bamboo              |
 
 - Untuk menambah karya ke album, cukup salin file ke folder ini dengan nama
-  `alfg05.jpg` sampai `alfg20.jpg` (format `.jpg`, `.jpeg`, `.png`, atau `.webp`).
+  `alfg13.jpg` sampai `alfg20.jpg` (format `.jpg`, `.jpeg`, `.png`, atau `.webp`).
   Slot yang belum ada tidak akan ditampilkan.
 - Judul, kategori, deskripsi, dan teks alternatif untuk slot baru otomatis
   memakai teks default. Ubah `ALBUM_PHOTO_META` di `src/data/portfolioData.js`

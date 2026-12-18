@@ -99,8 +99,8 @@ Gunakan kombinasi font modern *sans-serif* yang tegas untuk judul dan bersih unt
 * **Hero Album:** Breadcrumb `Portofolio. / Album / <Kategori>`, pil label `Album 01 — Fotografi` / `Album 02 — Videografi`, judul besar `FOTOGRAFI.` / `VIDEOGRAFI.`, garis aksen biru, paragraf deskripsi, dua tombol (`Kembali ke Keahlian` dan tautan ke album lainnya), serta panel meta berisi jumlah karya, kategori/platform, dan rentang slot album (`alfg01–alfg20` / `alvd01–alvd20`).
 * **Album Fotografi (`/album/fotografi`):**
   * File foto dibaca otomatis dari `public/assets/alfg01`–`alfg20` (`.jpg`, `.jpeg`, `.png`, `.webp`) melalui plugin Vite `virtual:album-assets`; metadata kurasi tersimpan di `ALBUM_PHOTO_META`.
-  * Grid rapi berbingkai putih dengan rasio `4:3`, badge slot `alfg01`–`alfg20`, label kategori dan judul pada scrim bawah, tombol perbesar, filter kategori (`Semua`, `Portrait & Arsitektur`, `Alam & Detail`, `Lanskap Berau`, `Human Interest`), empty state bila belum ada foto, dan `LightboxModal` (navigasi panah kiri/kanan, Escape, fokus kembali ke kartu).
-  * Karya saat ini: `alfg01`–`alfg04`.
+  * Grid rapi berbingkai putih dengan rasio `4:3`, badge slot `alfg01`–`alfg20`, label kategori dan judul pada scrim bawah, tombol perbesar, filter kategori (`Semua`, `Portrait & Arsitektur`, `Alam & Detail`, `Lanskap & Pantai`, `Human Interest`, `Aviasi`, `Satwa`), empty state bila belum ada foto, dan `LightboxModal` (navigasi panah kiri/kanan, Escape, fokus kembali ke kartu).
+  * Karya saat ini: `alfg01`–`alfg12` (arsitektur, alam, lanskap pantai, human interest, aviasi, dan satwa).
 * **Album Videografi (`/album/videografi`):**
   * Daftar video memakai penomoran slot `alvd01`–`alvd20` di `ALBUM_VIDEOGRAPHY`; tidak ada file MP4 lokal, semua video diputar lewat embed YouTube.
   * Kartu video berbingkai putih `aspect-video` dengan thumbnail YouTube (fallback `hqdefault`), badge slot `alvd01`/`alvd02`, tombol putar, judul, deskripsi, tombol `Tonton Video` (membuka `VideoModal`), dan tautan `Buka di YouTube`.
