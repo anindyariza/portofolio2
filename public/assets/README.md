@@ -18,7 +18,7 @@ folder ini karena diputar lewat embed YouTube.
 
 ## Album Fotografi (`/album/fotografi`)
 
-Halaman album membaca file `alfg01`–`alfg24` di folder ini secara otomatis
+Halaman album membaca file `alfg01`–`alfg32` di folder ini secara otomatis
 saat build. Beranda tidak lagi memiliki section galeri fotografi; seluruh karya
 foto ditampilkan di halaman album.
 
@@ -48,11 +48,19 @@ foto ditampilkan di halaman album.
 | `alfg22` | `alfg22.jpg`  | Memancing di Danau yang Surut   |
 | `alfg23` | `alfg23.jpg`  | Palm Trees and Power Lines      |
 | `alfg24` | `alfg24.jpg`  | Fly on the Blue Railing         |
+| `alfg25` | `alfg25.jpg`  | Golden Hour by the Water        |
+| `alfg26` | `alfg26.jpg`  | Fire in the Sky Over the Lake   |
+| `alfg27` | `alfg27.jpg`  | Silhouette by the Night Water   |
+| `alfg28` | `alfg28.jpg`  | Blue Boardwalk Over the Lake    |
+| `alfg29` | `alfg29.jpg`  | Selfie at Golden Hour           |
+| `alfg30` | `alfg30.jpg`  | Misty Morning by the Boat       |
+| `alfg31` | `alfg31.jpg`  | Night at Miko Cafe              |
+| `alfg32` | `alfg32.jpg`  | Morning Ride on the Boardwalk   |
 
 - Untuk menambah karya ke album, cukup salin file ke folder ini dengan nama
-  `alfg25.jpg` dan seterusnya (format `.jpg`, `.jpeg`, `.png`, atau `.webp`).
+  `alfg33.jpg` dan seterusnya (format `.jpg`, `.jpeg`, `.png`, atau `.webp`).
   Slot yang belum ada tidak akan ditampilkan.
-- Kapasitas album saat ini dibatasi sampai slot `alfg24` di `vite.config.js`.
+- Kapasitas album saat ini dibatasi sampai slot `alfg32` di `vite.config.js`.
   Perluas batas tersebut bila menambah slot baru.
 - Judul, kategori, deskripsi, dan teks alternatif untuk slot baru otomatis
   memakai teks default. Ubah `ALBUM_PHOTO_META` di `src/data/portfolioData.js`

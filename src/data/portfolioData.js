@@ -105,7 +105,7 @@ export const SKILLS_DATA = {
 };
 
 // Metadata kurasi untuk slot album fotografi. File dibaca otomatis dari
-// public/assets/alfg01.jpg–alfg24.jpg; slot tanpa metadata memakai teks default.
+// public/assets/alfg01.jpg–alfg32.jpg; slot tanpa metadata memakai teks default.
 export const ALBUM_PHOTO_META = {
   alfg01: {
     title: 'Architectural & Candid Portrait',
@@ -322,6 +322,78 @@ export const ALBUM_PHOTO_META = {
     alt: 'Seekor lalat hinggap di ujung pagar kayu biru yang lapuk',
     width: 1600,
     height: 1200,
+  },
+  alfg25: {
+    title: 'Golden Hour by the Water',
+    category: 'Human Interest',
+    description:
+      'Sekelompok pemuda berkumpul di tepi danau saat cahaya senja keemasan, sebagian duduk di bebatuan dan satu orang bersiap di atas perahu.',
+    alt: 'Sekelompok pemuda berkumpul di tepi danau saat senja keemasan dengan perahu kayu',
+    width: 1600,
+    height: 1200,
+  },
+  alfg26: {
+    title: 'Fire in the Sky Over the Lake',
+    category: 'Lanskap & Pantai',
+    description:
+      'Awan senja menyala keemasan di atas danau yang tenang, memantulkan cahaya matahari dan siluet perbukitan di permukaan air.',
+    alt: 'Langit senja keemasan di atas danau tenang dengan pantulan cahaya',
+    width: 1600,
+    height: 1200,
+  },
+  alfg27: {
+    title: 'Silhouette by the Night Water',
+    category: 'Human Interest',
+    description:
+      'Siluet seorang pria berdiri di tepi air pada malam hari, diterangi pantulan cahaya terang yang bergetar di permukaan.',
+    alt: 'Siluet pria berdiri di tepi air pada malam hari dengan pantulan cahaya',
+    width: 1600,
+    height: 1200,
+  },
+  alfg28: {
+    title: 'Blue Boardwalk Over the Lake',
+    category: 'Lanskap & Pantai',
+    description:
+      'Jembatan kayu biru membelah danau yang tenang di bawah langit biru cerah, dikelilingi rimbun pohon dan awan putih.',
+    alt: 'Jembatan kayu biru di atas danau tenang dengan langit biru berawan',
+    width: 1600,
+    height: 1200,
+  },
+  alfg29: {
+    title: 'Selfie at Golden Hour',
+    category: 'Human Interest',
+    description:
+      'Sepasang anak muda berfoto selfie dengan ponsel di tepi pagar biru, hangat oleh cahaya matahari sore.',
+    alt: 'Sepasang anak muda berfoto selfie dengan ponsel di tepi pagar biru saat sore',
+    width: 1600,
+    height: 1200,
+  },
+  alfg30: {
+    title: 'Misty Morning by the Boat',
+    category: 'Lanskap & Pantai',
+    description:
+      'Sebuah perahu kayu berhenti di tepi danau berkabut, memperlihatkan pantulan langit pagi dan hamparan tanaman air.',
+    alt: 'Perahu kayu di tepi danau berkabut dengan pantulan langit pagi',
+    width: 1600,
+    height: 1200,
+  },
+  alfg31: {
+    title: 'Night at Miko Cafe',
+    category: 'Human Interest',
+    description:
+      'Suasana malam di Miko Cafe: kerumunan penonton, panggung kecil dengan lampu warna, dan layar proyektor yang menyala.',
+    alt: 'Suasana malam di Miko Cafe dengan penonton, panggung, dan layar proyektor',
+    width: 1600,
+    height: 1200,
+  },
+  alfg32: {
+    title: 'Morning Ride on the Boardwalk',
+    category: 'Lanskap & Pantai',
+    description:
+      'Dua orang bersepeda di atas jembatan kayu yang meliuk di atas danau, diselimuti kabut pagi dan cahaya lembut.',
+    alt: 'Dua orang bersepeda di jembatan kayu di atas danau saat kabut pagi',
+    width: 1600,
+    height: 900,
   },
 };
 

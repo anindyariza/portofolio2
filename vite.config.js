@@ -8,7 +8,7 @@ const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 const albumAssetsDir = path.resolve(projectRoot, 'public/assets');
 const albumFilePattern = /^(alfg(\d{2}))\.(jpe?g|png|webp)$/i;
 
-// Membaca file album fotografi (alfg01–alfg24) yang tersedia di public/assets
+// Membaca file album fotografi (alfg01–alfg32) yang tersedia di public/assets
 // saat build tanpa menduplikasi aset ke dalam bundle JavaScript.
 function listAlbumAssets() {
   let names = [];
@@ -24,7 +24,7 @@ function listAlbumAssets() {
     if (!match) continue;
 
     const slotNumber = Number(match[2]);
-    if (slotNumber < 1 || slotNumber > 24) continue;
+    if (slotNumber < 1 || slotNumber > 32) continue;
 
     const slot = match[1].toLowerCase();
     if (!filesBySlot.has(slot)) filesBySlot.set(slot, name);
