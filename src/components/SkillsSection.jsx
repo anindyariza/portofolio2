@@ -1,6 +1,7 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Camera, Film } from 'lucide-react';
-import { SKILLS_DATA } from '../data/portfolioData';
+import { PROGRAMMING_PROJECTS, SKILLS_DATA } from '../data/portfolioData';
 import { SectionHeader } from './SectionHeader';
 import { revealContainer, revealItem, revealScale } from '../lib/motion';
 import { Link } from '../lib/router';
@@ -144,6 +145,82 @@ function VintageGearIllustration() {
   );
 }
 
+function ProjectCard({ project }) {
+  const [imageFailed, setImageFailed] = useState(false);
+
+  return (
+    <article className="project-card group relative flex h-full flex-col overflow-hidden rounded-2xl border-2 border-white/90 bg-[#1E1E1E] transition-colors duration-300 hover:border-[#3B82F6] hover:bg-[#222222] focus-within:border-[#3B82F6]">
+      <div className="relative aspect-video w-full overflow-hidden border-b border-white/10 bg-[#141414]">
+        {imageFailed ? (
+          <div className="flex h-full w-full items-center justify-center p-4 text-center font-sans text-sm text-[#CCCCCC]">
+            Tangkapan layar {project.title} belum tersedia
+          </div>
+        ) : (
+          <img
+            src={project.screenshot}
+            alt={project.screenshotAlt}
+            width={project.screenshotWidth}
+            height={project.screenshotHeight}
+            loading="lazy"
+            decoding="async"
+            onError={() => setImageFailed(true)}
+            className="h-full w-full object-cover object-top"
+          />
+        )}
+      </div>
+
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9A9A9A] sm:text-xs">
+          <span className="text-[#60A5FA]">{project.index}</span>
+          <span aria-hidden="true"> / </span>
+          {project.category}
+        </p>
+        <h4 className="mt-2 font-display text-lg font-extrabold uppercase tracking-tight text-[#FFFFFF] sm:text-xl">
+          <a
+            href={project.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-describedby={`project-action-${project.id}`}
+            className="after:absolute after:inset-0 after:z-10 after:content-[''] focus-visible:outline-none"
+          >
+            {project.title}
+          </a>
+        </h4>
+        <span id={`project-action-${project.id}`} className="sr-only">
+          Lihat repositori di GitHub (membuka tab baru)
+        </span>
+        <p className="mt-2 font-sans text-sm leading-[1.65] text-[#CCCCCC]">
+          {project.description}
+        </p>
+        <ul
+          role="list"
+          aria-label={`Teknologi dan topik ${project.title}`}
+          className="mt-4 flex flex-wrap gap-2"
+        >
+          {project.tags.map((tag) => (
+            <li
+              key={tag}
+              className="rounded-md border border-white/15 bg-[#141414] px-2.5 py-1 font-sans text-[11px] font-medium text-[#CCCCCC]"
+            >
+              {tag}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-auto pt-5" aria-hidden="true">
+          <div className="flex items-center justify-between gap-3 border-t border-white/10 pt-4">
+            <span className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#CCCCCC] transition-colors group-hover:text-[#FFFFFF] sm:text-sm">
+              Lihat di GitHub
+            </span>
+            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/25 bg-[#141414] text-[#FFFFFF] transition-colors duration-300 group-hover:border-[#3B82F6] group-hover:text-[#3B82F6]">
+              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </span>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export function SkillsSection() {
   return (
     <section
@@ -151,81 +228,126 @@ export function SkillsSection() {
       aria-labelledby="keahlian-heading"
       className="section-y px-4 sm:px-6 lg:px-8 border-t border-white/10"
     >
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
-        {/* Left column: custom illustration of vintage camera, film roll, and clapperboard */}
-        <motion.div
-          variants={revealScale}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.25 }}
-          className="lg:col-span-5 min-w-0"
-        >
-          <VintageGearIllustration />
-        </motion.div>
+      <div className="mx-auto w-full max-w-6xl">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
+          {/* Left column: custom illustration of vintage camera, film roll, and clapperboard */}
+          <motion.div
+            variants={revealScale}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.25 }}
+            className="min-w-0 lg:col-span-5"
+          >
+            <VintageGearIllustration />
+          </motion.div>
 
-        {/* Right column: gear + 2 varied capability cards */}
+          {/* Right column: gear + 2 varied capability cards */}
+          <motion.div
+            variants={revealContainer}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.25 }}
+            className="min-w-0 lg:col-span-7"
+          >
+            <SectionHeader headingId="keahlian-heading" title={SKILLS_DATA.title} />
+
+            {/* Gear identifier */}
+            <motion.div
+              variants={revealItem}
+              className="mt-6 inline-flex flex-wrap items-center gap-3 rounded-xl border border-white/25 bg-[#1E1E1E] px-4 py-2.5"
+            >
+              <Camera className="h-5 w-5 text-[#3B82F6]" aria-hidden="true" />
+              <span className="font-display text-sm font-extrabold uppercase tracking-wider text-[#FFFFFF]">
+                {SKILLS_DATA.gearBrand}
+              </span>
+              <span className="text-xs text-[#CCCCCC]">{SKILLS_DATA.gearNote}</span>
+            </motion.div>
+
+            {/* Dua kartu keahlian dengan bingkai putih seragam, masing-masing membuka album */}
+            <div className="mt-7 space-y-4 sm:mt-8 sm:space-y-5">
+              {SKILLS_DATA.items.map((skill) => {
+                const Icon = skill.id === 'fotografi' ? Camera : Film;
+
+                return (
+                  <motion.div key={skill.id} variants={revealItem} className="min-w-0">
+                    <Link
+                      to={skill.albumPath}
+                      className="group flex h-full flex-col rounded-2xl border-2 border-white/90 bg-[#1E1E1E] p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#3B82F6] hover:bg-[#222222] active:translate-y-0 sm:p-6"
+                    >
+                      <div className="flex items-start gap-4">
+                        <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/20 bg-[#141414] text-[#FFFFFF] transition-all duration-300 group-hover:scale-105 group-hover:border-white/50">
+                          <Icon className="h-5 w-5" aria-hidden="true" />
+                        </span>
+                        <div className="min-w-0">
+                          <h3 className="font-display text-lg font-extrabold uppercase tracking-tight text-[#FFFFFF] sm:text-xl">
+                            {skill.title}
+                          </h3>
+                          <p className="mt-2 font-sans text-sm leading-[1.65] text-[#CCCCCC] sm:text-base">
+                            {skill.description}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="mt-4 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
+                        <span className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#CCCCCC] transition-colors group-hover:text-[#FFFFFF] sm:text-sm">
+                          Buka Album {skill.title}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/25 bg-[#141414] text-[#FFFFFF] transition-colors duration-300 group-hover:border-[#3B82F6] group-hover:text-[#3B82F6]"
+                        >
+                          <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </span>
+                      </div>
+                    </Link>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Tiga kartu proyek pemrograman, masing-masing membuka repositori GitHub */}
         <motion.div
           variants={revealContainer}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, amount: 0.25 }}
-          className="lg:col-span-7 min-w-0"
+          viewport={{ once: true, amount: 0.15 }}
+          className="mt-12 border-t border-white/10 pt-10 sm:mt-16 sm:pt-12"
         >
-          <SectionHeader headingId="keahlian-heading" title={SKILLS_DATA.title} />
-
-          {/* Gear identifier */}
           <motion.div
             variants={revealItem}
-            className="mt-6 inline-flex flex-wrap items-center gap-3 rounded-xl border border-white/25 bg-[#1E1E1E] px-4 py-2.5"
+            className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-10"
           >
-            <Camera className="h-5 w-5 text-[#3B82F6]" aria-hidden="true" />
-            <span className="font-display text-sm font-extrabold uppercase tracking-wider text-[#FFFFFF]">
-              {SKILLS_DATA.gearBrand}
-            </span>
-            <span className="text-xs text-[#CCCCCC]">{SKILLS_DATA.gearNote}</span>
+            <div className="max-w-2xl">
+              <p className="font-sans text-xs tracking-wide text-[#9A9A9A] sm:text-sm">
+                <span className="font-semibold text-[#FFFFFF]">Portofolio.</span>{' '}
+                <span aria-hidden="true">/</span>{' '}
+                <span>{PROGRAMMING_PROJECTS.eyebrow}</span>
+              </p>
+              <h3
+                id="proyek-pemrograman-heading"
+                className="mt-2 font-display text-2xl font-extrabold uppercase tracking-[-0.02em] text-[#FFFFFF] sm:text-3xl"
+              >
+                {PROGRAMMING_PROJECTS.title}
+              </h3>
+              <span
+                aria-hidden="true"
+                className="mt-3 block h-[3px] w-10 rounded-full bg-[#3B82F6]"
+              />
+            </div>
+            <p className="max-w-md font-sans text-sm leading-[1.7] text-[#CCCCCC] sm:text-base lg:text-right">
+              {PROGRAMMING_PROJECTS.intro}
+            </p>
           </motion.div>
 
-          {/* Dua kartu keahlian dengan bingkai putih seragam, masing-masing membuka album */}
-          <div className="mt-7 space-y-4 sm:mt-8 sm:space-y-5">
-            {SKILLS_DATA.items.map((skill) => {
-              const Icon = skill.id === 'fotografi' ? Camera : Film;
-
-              return (
-                <motion.div key={skill.id} variants={revealItem} className="min-w-0">
-                  <Link
-                    to={skill.albumPath}
-                    className="group flex h-full flex-col rounded-2xl border-2 border-white/90 bg-[#1E1E1E] p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#3B82F6] hover:bg-[#222222] active:translate-y-0 sm:p-6"
-                  >
-                    <div className="flex items-start gap-4">
-                      <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/20 bg-[#141414] text-[#FFFFFF] transition-all duration-300 group-hover:scale-105 group-hover:border-white/50">
-                        <Icon className="h-5 w-5" aria-hidden="true" />
-                      </span>
-                      <div className="min-w-0">
-                        <h3 className="font-display text-lg font-extrabold uppercase tracking-tight text-[#FFFFFF] sm:text-xl">
-                          {skill.title}
-                        </h3>
-                        <p className="mt-2 font-sans text-sm leading-[1.65] text-[#CCCCCC] sm:text-base">
-                          {skill.description}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="mt-4 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
-                      <span className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#CCCCCC] transition-colors group-hover:text-[#FFFFFF] sm:text-sm">
-                        Buka Album {skill.title}
-                      </span>
-                      <span
-                        aria-hidden="true"
-                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/25 bg-[#141414] text-[#FFFFFF] transition-colors duration-300 group-hover:border-[#3B82F6] group-hover:text-[#3B82F6]"
-                      >
-                        <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </span>
-                    </div>
-                  </Link>
-                </motion.div>
-              );
-            })}
-          </div>
+          <ul role="list" className="mt-6 grid grid-cols-1 gap-5 sm:mt-8 lg:grid-cols-3">
+            {PROGRAMMING_PROJECTS.items.map((project) => (
+              <motion.li key={project.id} variants={revealItem} className="min-w-0">
+                <ProjectCard project={project} />
+              </motion.li>
+            ))}
+          </ul>
         </motion.div>
       </div>
     </section>

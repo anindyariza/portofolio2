@@ -85,13 +85,32 @@ Gunakan kombinasi font modern *sans-serif* yang tegas untuk judul dan bersih unt
     * **Badan Media Informasi** — Sebagai Staff Produksi dan Media (ProMed) di *HIMPUNAN MAHASISWA INFORMATIKA ITK (HMIF ITK)* (2026)
 
 ### E. Keahlian (`#keahlian`)
-* **Layout:** Grid 2 kolom (Kiri: Ilustrasi kamera film vintage, *film roll*, dan *clapperboard* bergaya *flat/textured illustration*; Kanan: Daftar keahlian dan *gear*).
+* **Layout:** Dua bagian bertingkat di dalam satu section.
+  * **Atas:** Grid 2 kolom (Kiri: Ilustrasi kamera film vintage, *film roll*, dan *clapperboard* bergaya *flat/textured illustration*; Kanan: Daftar keahlian dan *gear*).
+  * **Bawah:** Sub-bagian `Proyek Pemrograman` selebar kontainer (`max-w-6xl`), dipisahkan garis atas `border-white/10` dan jarak `mt-12 sm:mt-16`.
 * **Konten Teks (Kanan):**
   * Judul: `KEAHLIAN.`
   * Badge/Brand Gear: **Canon** (tampilkan ikon/badge kamera Canon).
   * **Card 1 — FOTOGRAFI:** *"Mampu menghasilkan foto-foto dengan komposisi, angle, dan pencahayaan yang tepat sehingga mendukung kebutuhan dokumentasi dan publikasi."*
   * **Card 2 — VIDEOGRAFI:** *"Mampu melakukan proses shooting video, mulai dari perencanaan, pengambilan gambar, hingga menghasilkan footage yang berkualitas."*
   * **Gaya Kartu (Diperbarui):** Kedua kartu memakai bingkai putih seragam (`border-2 border-white/90`, radius `16px`, latar `#1E1E1E`) tanpa offset atau border asimetris, dan masing-masing merupakan tautan ke halaman album: `Buka Album FOTOGRAFI` → `/album/fotografi` dan `Buka Album VIDEOGRAFI` → `/album/videografi` dengan ikon panah. Saat hover/fokus, border berubah menjadi aksen biru `#3B82F6`.
+* **Sub-bagian Proyek Pemrograman (`#proyek-pemrograman-heading`):**
+  * Eyebrow `Portofolio. / Karya Teknis`, judul `PROYEK PEMROGRAMAN.` dengan garis aksen biru, dan paragraf pengantar singkat. Data diambil dari `PROGRAMMING_PROJECTS` di `src/data/portfolioData.js`.
+  * Tiga kartu proyek dalam grid 1 kolom (di bawah `lg`) atau 3 kolom (`lg:grid-cols-3`, `gap-5`). Setiap kartu `<article class="project-card">` memakai bingkai putih seragam (`border-2 border-white/90`, `rounded-2xl`, latar `#1E1E1E`) dan berisi:
+    * Tangkapan layar 16:9 (`aspect-video`, `object-cover object-top`, `loading="lazy"`, `decoding="async"`, atribut `width`/`height`, serta fallback teks bila gambar gagal dimuat).
+    * Indeks biru `01`–`03` dan kategori proyek, judul `h4` uppercase, deskripsi singkat, dan daftar tag teknologi (chip kecil `bg-[#141414]`).
+    * Footer `LIHAT DI GITHUB` dengan ikon panah dalam kotak bergaris.
+    * Seluruh area kartu dapat diklik lewat tautan pada judul yang direntangkan (`after:absolute after:inset-0`); tautan membuka repositori GitHub di tab baru (`target="_blank" rel="noopener noreferrer"`). Nama aksesibel tautan adalah judul proyek, sedangkan aksi `Lihat repositori di GitHub (membuka tab baru)` dihubungkan lewat `aria-describedby` ke teks `.sr-only`.
+    * Fokus keyboard ditampilkan sebagai outline biru `2px` di seluruh bingkai kartu (`.project-card:focus-within`), sementara hover/fokus mengubah border kartu menjadi `#3B82F6`.
+  * **Daftar proyek:**
+
+| Indeks | Proyek | Kategori | Tag | Repositori | Tangkapan layar |
+| --- | --- | --- | --- | --- | --- |
+| `01` | PrabroroOS | Sistem Operasi Mini | x86 32-bit, QEMU, Shell CLI | https://github.com/anindyariza/PrabroroOS | `public/assets/prabroroos.png` |
+| `02` | Kamus Bahasa Batak Toba | Kamus Digital | C++17, Red-Black Tree, Vanilla JS | https://github.com/anindyariza/kamus-bahasa-batak-toba | `public/assets/kamusbahsabataktoba.jpg` |
+| `03` | Bomberman Pathfinding | Simulasi Pathfinding | Python, FastAPI, HTML5 Canvas | https://github.com/anindyariza/Bomberman-Pathfinding | `public/assets/bomberman.jpg` |
+
+  * **Responsif & Aksesibilitas:** Kartu proyek tidak menyebabkan overflow horizontal pada lebar 320–1440px; judul dan deskripsi membungkus normal, tag membungkus ke baris berikutnya, dan footer tetap di dasar kartu. Animasi *reveal* memakai `revealContainer`/`revealItem` dengan `MotionConfig reducedMotion="user"`.
 
 ### F. Halaman Album Fotografi & Videografi (`/album/fotografi` & `/album/videografi`)
 * **Rute Publik:** `/album/fotografi` (Album 01) dan `/album/videografi` (Album 02), dibuka dari kedua kartu Keahlian. `vercel.json` me-rewrite `/album/:path*` ke `/index.html` agar URL dapat diakses dan di-refresh langsung di Vercel; rute album yang tidak dikenal menampilkan halaman 404 dengan tautan kembali.

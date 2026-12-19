@@ -104,6 +104,62 @@ export const SKILLS_DATA = {
   ],
 };
 
+// Tiga proyek pemrograman di bagian Keahlian. Setiap kartu membuka repositori
+// GitHub masing-masing di tab baru; tangkapan layar diambil dari public/assets/.
+export const PROGRAMMING_PROJECTS = {
+  eyebrow: 'Karya Teknis',
+  title: 'PROYEK PEMROGRAMAN.',
+  intro:
+    'Eksplorasi teknis di luar karya visual: sistem operasi mini, kamus digital berbasis struktur data, dan simulasi pathfinding.',
+  items: [
+    {
+      id: 'prabroroos',
+      index: '01',
+      title: 'PrabroroOS',
+      category: 'Sistem Operasi Mini',
+      description:
+        'Sistem operasi mini x86 32-bit yang berjalan di QEMU dengan shell interaktif, banner versi 1.0, dan perintah help untuk menjelajahi fiturnya.',
+      tags: ['x86 32-bit', 'QEMU', 'Shell CLI'],
+      repoUrl: 'https://github.com/anindyariza/PrabroroOS',
+      screenshot: asset('prabroroos.png'),
+      screenshotAlt:
+        'Tangkapan layar shell PrabroroOS di QEMU dengan banner Mini OS x86 32-bit versi 1.0 dan prompt root@prabroro',
+      screenshotWidth: 1917,
+      screenshotHeight: 1040,
+    },
+    {
+      id: 'kamus-batak-toba',
+      index: '02',
+      title: 'Kamus Bahasa Batak Toba',
+      category: 'Kamus Digital',
+      description:
+        'Kamus digital dua arah Batak Toba dan Indonesia dengan pencarian kosakata serta autocomplete berbasis Red-Black Tree, dilengkapi interaksi multimedia untuk kosakata budaya tertentu.',
+      tags: ['C++17', 'Red-Black Tree', 'Vanilla JS'],
+      repoUrl: 'https://github.com/anindyariza/kamus-bahasa-batak-toba',
+      screenshot: asset('kamusbahsabataktoba.jpg'),
+      screenshotAlt:
+        'Tangkapan layar halaman Kamus Batak Toba dengan kolom pencarian kata "horas" dan tombol saran kata',
+      screenshotWidth: 1765,
+      screenshotHeight: 972,
+    },
+    {
+      id: 'bomberman-pathfinding',
+      index: '03',
+      title: 'Bomberman Pathfinding',
+      category: 'Simulasi Pathfinding',
+      description:
+        'Arena simulasi Bomberman 2D berbasis web untuk membandingkan lima algoritma pathfinding (BFS, Dijkstra, UCS, GBFS, dan A*) dalam mode Player vs Bot maupun Bot vs Bot.',
+      tags: ['Python', 'FastAPI', 'HTML5 Canvas'],
+      repoUrl: 'https://github.com/anindyariza/Bomberman-Pathfinding',
+      screenshot: asset('bomberman.jpg'),
+      screenshotAlt:
+        'Tangkapan layar menu utama Bomberman Pathfinding dengan tombol Player Vs Bot dan Bot Vs Bot',
+      screenshotWidth: 1843,
+      screenshotHeight: 977,
+    },
+  ],
+};
+
 // Metadata kurasi untuk slot album fotografi. File dibaca otomatis dari
 // public/assets/alfg01.jpg–alfg32.jpg; slot tanpa metadata memakai teks default.
 export const ALBUM_PHOTO_META = {

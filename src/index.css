@@ -88,6 +88,14 @@
   }
 }
 
+@layer components {
+  /* Fokus keyboard kartu proyek disorot di seluruh bingkai kartu */
+  .project-card:focus-within {
+    outline: 2px solid #3b82f6;
+    outline-offset: 3px;
+  }
+}
+
 /* Foto galeri memakai rasio seragam saat tampil 2 kolom di ponsel */
 @media (max-width: 767px) {
   .photo-frame {

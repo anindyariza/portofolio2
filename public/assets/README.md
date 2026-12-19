@@ -16,6 +16,25 @@ folder ini karena diputar lewat embed YouTube.
 | `con1.jpg`          | Foto kiri bagian "Kontak"                | Bebas (tampil 3:4, mis. 1200×900 px)    |
 | `con2.jpg`          | Foto kanan bagian "Kontak"               | Bebas (tampil 3:4, mis. 1200×677 px)    |
 
+## Tangkapan Layar Proyek Pemrograman (bagian Keahlian)
+
+Tiga proyek pemrograman ditampilkan sebagai kartu di bawah kartu Fotografi dan
+Videografi pada bagian `#keahlian`. Setiap kartu membuka repositori GitHub
+proyek terkait di tab baru. Data judul, deskripsi, tag, tautan, dan teks
+alternatif diatur di `PROGRAMMING_PROJECTS` pada `src/data/portfolioData.js`.
+
+| Nama file               | Proyek                    | Repositori GitHub                                       | Ukuran gambar |
+| ----------------------- | ------------------------- | ------------------------------------------------------- | ------------- |
+| `prabroroos.png`        | PrabroroOS                | https://github.com/anindyariza/PrabroroOS               | 1917×1040 px  |
+| `kamusbahsabataktoba.jpg` | Kamus Bahasa Batak Toba | https://github.com/anindyariza/kamus-bahasa-batak-toba  | 1765×972 px   |
+| `bomberman.jpg`         | Bomberman Pathfinding     | https://github.com/anindyariza/Bomberman-Pathfinding    | 1843×977 px   |
+
+- Tangkapan layar tampil dalam rasio 16:9 (`object-cover object-top`), jadi
+  gunakan gambar landscape sekitar 16:9 dengan bagian penting tidak terlalu
+  dekat ke tepi bawah.
+- Untuk mengganti tangkapan layar, timpa file dengan nama yang sama. Ukuran
+  di atas sudah di bawah ±500 KB sehingga aman untuk performa halaman.
+
 ## Album Fotografi (`/album/fotografi`)
 
 Halaman album membaca file `alfg01`–`alfg32` di folder ini secara otomatis
