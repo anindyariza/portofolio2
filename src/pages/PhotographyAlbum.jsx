@@ -109,7 +109,7 @@ export function PhotographyAlbum() {
   const photoMeta = [
     { label: 'Karya', value: `${PHOTO_WORKS.length} foto` },
     { label: 'Kategori', value: `${PHOTO_CATEGORY_COUNT} kategori` },
-    { label: 'Slot Album', value: 'alfg01–alfg20' },
+    { label: 'Slot Album', value: 'alfg01–alfg24' },
   ];
 
   return (
@@ -118,7 +118,7 @@ export function PhotographyAlbum() {
         index="01"
         category="Fotografi"
         title="FOTOGRAFI."
-        description="Kumpulan karya fotografi pilihan Anindya Riza Al-Fath — dari potret arsitektur, detail alam, lanskap pantai, satwa, hingga momen aviasi dan langit malam. Klik salah satu foto untuk melihatnya dalam ukuran penuh."
+        description="Kumpulan karya fotografi pilihan Anindya Riza Al-Fath — dari potret arsitektur, detail alam, lanskap danau dan pantai, satwa, human interest, hingga momen aviasi dan langit malam. Klik salah satu foto untuk melihatnya dalam ukuran penuh."
         meta={photoMeta}
         otherAlbum={{ to: OTHER_ALBUM.to, label: 'Lihat Album Videografi' }}
       />

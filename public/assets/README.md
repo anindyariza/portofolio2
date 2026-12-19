@@ -18,7 +18,7 @@ folder ini karena diputar lewat embed YouTube.
 
 ## Album Fotografi (`/album/fotografi`)
 
-Halaman album membaca file `alfg01`–`alfg20` di folder ini secara otomatis
+Halaman album membaca file `alfg01`–`alfg24` di folder ini secara otomatis
 saat build. Beranda tidak lagi memiliki section galeri fotografi; seluruh karya
 foto ditampilkan di halaman album.
 
@@ -36,10 +36,24 @@ foto ditampilkan di halaman album.
 | `alfg10` | `alfg10.jpg`  | Golden Hour at the Shore        |
 | `alfg11` | `alfg11.jpg`  | Lone Tree in the Sea            |
 | `alfg12` | `alfg12.jpg`  | Songbird on Bamboo              |
+| `alfg13` | `alfg13.jpg`  | Golden Hour Over the Lake       |
+| `alfg14` | `alfg14.jpg`  | Dewdrops on a Green Leaf        |
+| `alfg15` | `alfg15.jpg`  | Stilt Hut on the Lake           |
+| `alfg16` | `alfg16.jpg`  | Backlit Grass at Dawn           |
+| `alfg17` | `alfg17.jpg`  | Senja di Tepi Danau             |
+| `alfg18` | `alfg18.jpg`  | Night Ride to Gunung Tembak     |
+| `alfg19` | `alfg19.jpg`  | Boats on the Dry Lakebed        |
+| `alfg20` | `alfg20.jpg`  | Morning Dew in the Grass        |
+| `alfg21` | `alfg21.jpg`  | Clouds Beyond the Fence         |
+| `alfg22` | `alfg22.jpg`  | Memancing di Danau yang Surut   |
+| `alfg23` | `alfg23.jpg`  | Palm Trees and Power Lines      |
+| `alfg24` | `alfg24.jpg`  | Fly on the Blue Railing         |
 
 - Untuk menambah karya ke album, cukup salin file ke folder ini dengan nama
-  `alfg13.jpg` sampai `alfg20.jpg` (format `.jpg`, `.jpeg`, `.png`, atau `.webp`).
+  `alfg25.jpg` dan seterusnya (format `.jpg`, `.jpeg`, `.png`, atau `.webp`).
   Slot yang belum ada tidak akan ditampilkan.
+- Kapasitas album saat ini dibatasi sampai slot `alfg24` di `vite.config.js`.
+  Perluas batas tersebut bila menambah slot baru.
 - Judul, kategori, deskripsi, dan teks alternatif untuk slot baru otomatis
   memakai teks default. Ubah `ALBUM_PHOTO_META` di `src/data/portfolioData.js`
   jika ingin memberi kurasi khusus.

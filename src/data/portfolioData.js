@@ -105,7 +105,7 @@ export const SKILLS_DATA = {
 };
 
 // Metadata kurasi untuk slot album fotografi. File dibaca otomatis dari
-// public/assets/alfg01.jpg–alfg20.jpg; slot tanpa metadata memakai teks default.
+// public/assets/alfg01.jpg–alfg24.jpg; slot tanpa metadata memakai teks default.
 export const ALBUM_PHOTO_META = {
   alfg01: {
     title: 'Architectural & Candid Portrait',
@@ -212,6 +212,114 @@ export const ALBUM_PHOTO_META = {
     description:
       'Burung kecil bertengger di ranting bambu, diapit dedaunan hijau dengan latar langit pucat yang bersih.',
     alt: 'Burung kecil bertengger di ranting bambu di antara dedaunan hijau',
+    width: 1600,
+    height: 1200,
+  },
+  alfg13: {
+    title: 'Golden Hour Over the Lake',
+    category: 'Lanskap & Pantai',
+    description:
+      'Panorama danau saat senja dengan langit keemasan, garis hutan di kejauhan, dan vegetasi tepi air yang membingkai pandangan.',
+    alt: 'Panorama danau saat senja dengan langit keemasan dan hutan di kejauhan',
+    width: 1600,
+    height: 1200,
+  },
+  alfg14: {
+    title: 'Dewdrops on a Green Leaf',
+    category: 'Alam & Detail',
+    description:
+      'Makro sehelai daun hijau yang dipenuhi butiran embun, menonjolkan tekstur permukaan dan pantulan cahaya pada setiap tetesnya.',
+    alt: 'Makro daun hijau dengan butiran embun di permukaannya',
+    width: 1600,
+    height: 1200,
+  },
+  alfg15: {
+    title: 'Stilt Hut on the Lake',
+    category: 'Lanskap & Pantai',
+    description:
+      'Rumah panggung kayu kecil berdiri di tengah danau yang tenang, memantulkan siluet hutan dan langit di permukaan air.',
+    alt: 'Rumah panggung kayu di tengah danau tenang dengan pantulan hutan',
+    width: 1600,
+    height: 900,
+  },
+  alfg16: {
+    title: 'Backlit Grass at Dawn',
+    category: 'Alam & Detail',
+    description:
+      'Helai rumput liar diterpa cahaya pagi dari belakang, menghadirkan rim light dan bokeh lembut di antara tangkainya.',
+    alt: 'Rumput liar dengan cahaya pagi dari belakang dan bokeh lembut',
+    width: 1600,
+    height: 1200,
+  },
+  alfg17: {
+    title: 'Senja di Tepi Danau',
+    category: 'Lanskap & Pantai',
+    description:
+      'Cahaya senja keemasan menyelimuti tepi danau, memperlihatkan rumah panggung, jembatan kayu, dan pantulan langit di genangan air.',
+    alt: 'Tepi danau saat senja dengan rumah panggung, jembatan kayu, dan pantulan langit keemasan',
+    width: 1600,
+    height: 1200,
+  },
+  alfg18: {
+    title: 'Night Ride to Gunung Tembak',
+    category: 'Human Interest',
+    description:
+      'Empat pemuda berpose di dalam angkutan kota saat malam, ditemani papan tujuan Gunung Tembak dan gantungan khas di kaca depan.',
+    alt: 'Empat pemuda di dalam angkutan kota saat malam dengan papan tujuan Gunung Tembak',
+    width: 1600,
+    height: 1200,
+  },
+  alfg19: {
+    title: 'Boats on the Dry Lakebed',
+    category: 'Lanskap & Pantai',
+    description:
+      'Dua perahu kayu terdampar di dasar danau yang surut, dikelilingi tanah berlumut dan sisa batang pohon.',
+    alt: 'Dua perahu kayu terdampar di dasar danau yang surut dan berlumut',
+    width: 1600,
+    height: 1200,
+  },
+  alfg20: {
+    title: 'Morning Dew in the Grass',
+    category: 'Alam & Detail',
+    description:
+      'Tetesan embun bergantung di helai rumput liar, ditangkap dari jarak dekat dengan latar gelap yang membuat subjek menonjol.',
+    alt: 'Helai rumput liar dengan tetesan embun berkilau di latar gelap',
+    width: 1600,
+    height: 1200,
+  },
+  alfg21: {
+    title: 'Clouds Beyond the Fence',
+    category: 'Lanskap & Pantai',
+    description:
+      'Langit senja dengan awan bergulung di balik pagar besi, membingkai hamparan hijau dan jaringan listrik yang melintang.',
+    alt: 'Langit senja berawan di balik pagar besi dengan hamparan hijau',
+    width: 1600,
+    height: 1200,
+  },
+  alfg22: {
+    title: 'Memancing di Danau yang Surut',
+    category: 'Human Interest',
+    description:
+      'Seorang anak berdiri di tepi danau yang surut sambil memancing, dengan ember di sampingnya dan pantulan langit di genangan air.',
+    alt: 'Anak memancing di tepi danau yang surut dengan ember di sampingnya',
+    width: 1600,
+    height: 1200,
+  },
+  alfg23: {
+    title: 'Palm Trees and Power Lines',
+    category: 'Lanskap & Pantai',
+    description:
+      'Deretan pohon kelapa menjulang di bawah langit biru cerah, bersilangan dengan kabel listrik dan tiang lampu jalan.',
+    alt: 'Pohon kelapa menjulang di langit biru dengan kabel listrik melintang',
+    width: 1600,
+    height: 1200,
+  },
+  alfg24: {
+    title: 'Fly on the Blue Railing',
+    category: 'Satwa',
+    description:
+      'Seekor lalat hinggap di ujung pagar kayu biru yang lapuk, dengan latar bokeh rerumputan dan struktur jembatan.',
+    alt: 'Seekor lalat hinggap di ujung pagar kayu biru yang lapuk',
     width: 1600,
     height: 1200,
   },
