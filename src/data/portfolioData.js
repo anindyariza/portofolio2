@@ -136,6 +136,7 @@ export const PROGRAMMING_PROJECTS = {
         'Kamus digital dua arah Batak Toba dan Indonesia dengan pencarian kosakata serta autocomplete berbasis Red-Black Tree, dilengkapi interaksi multimedia untuk kosakata budaya tertentu.',
       tags: ['C++17', 'Red-Black Tree', 'Vanilla JS'],
       repoUrl: 'https://github.com/anindyariza/kamus-bahasa-batak-toba',
+      siteUrl: 'https://kamus-bahasa-batak-toba.vercel.app/',
       screenshot: asset('kamusbahsabataktoba.jpg'),
       screenshotAlt:
         'Tangkapan layar halaman Kamus Batak Toba dengan kolom pencarian kata "horas" dan tombol saran kata',

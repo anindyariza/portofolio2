@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Camera, Film } from 'lucide-react';
+import { ArrowUpRight, Camera, Film, Globe } from 'lucide-react';
 import { PROGRAMMING_PROJECTS, SKILLS_DATA } from '../data/portfolioData';
 import { SectionHeader } from './SectionHeader';
 import { revealContainer, revealItem, revealScale } from '../lib/motion';
@@ -206,6 +206,25 @@ function ProjectCard({ project }) {
             </li>
           ))}
         </ul>
+        {project.siteUrl && (
+          <div className="relative z-20 mt-4 flex">
+            <a
+              href={project.siteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-project-site={project.id}
+              className="group/site inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#3B82F6] bg-[#3B82F6]/15 px-3.5 py-2.5 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-[#FFFFFF] transition-colors duration-300 hover:bg-[#3B82F6]/25"
+            >
+              <Globe className="h-4 w-4 text-[#93C5FD]" aria-hidden="true" />
+              Buka Situs
+              <span className="sr-only"> {project.title} (membuka tab baru)</span>
+              <ArrowUpRight
+                className="h-4 w-4 transition-transform duration-300 group-hover/site:translate-x-0.5 group-hover/site:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </a>
+          </div>
+        )}
         <div className="mt-auto pt-5" aria-hidden="true">
           <div className="flex items-center justify-between gap-3 border-t border-white/10 pt-4">
             <span className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#CCCCCC] transition-colors group-hover:text-[#FFFFFF] sm:text-sm">

@@ -100,15 +100,16 @@ Gunakan kombinasi font modern *sans-serif* yang tegas untuk judul dan bersih unt
     * Tangkapan layar 16:9 (`aspect-video`, `object-cover object-top`, `loading="lazy"`, `decoding="async"`, atribut `width`/`height`, serta fallback teks bila gambar gagal dimuat).
     * Indeks biru `01`–`03` dan kategori proyek, judul `h4` uppercase, deskripsi singkat, dan daftar tag teknologi (chip kecil `bg-[#141414]`).
     * Footer `LIHAT DI GITHUB` dengan ikon panah dalam kotak bergaris.
+    * Kartu yang memiliki `siteUrl` (saat ini Kamus Bahasa Batak Toba) juga menampilkan tombol `BUKA SITUS` di bawah tag teknologi. Tombol ini berada di atas tautan kartu (`relative z-20`), membuka situs live di tab baru, dan memakai ikon globe serta panah eksternal.
     * Seluruh area kartu dapat diklik lewat tautan pada judul yang direntangkan (`after:absolute after:inset-0`); tautan membuka repositori GitHub di tab baru (`target="_blank" rel="noopener noreferrer"`). Nama aksesibel tautan adalah judul proyek, sedangkan aksi `Lihat repositori di GitHub (membuka tab baru)` dihubungkan lewat `aria-describedby` ke teks `.sr-only`.
     * Fokus keyboard ditampilkan sebagai outline biru `2px` di seluruh bingkai kartu (`.project-card:focus-within`), sementara hover/fokus mengubah border kartu menjadi `#3B82F6`.
   * **Daftar proyek:**
 
-| Indeks | Proyek | Kategori | Tag | Repositori | Tangkapan layar |
-| --- | --- | --- | --- | --- | --- |
-| `01` | PrabroroOS | Sistem Operasi Mini | x86 32-bit, QEMU, Shell CLI | https://github.com/anindyariza/PrabroroOS | `public/assets/prabroroos.png` |
-| `02` | Kamus Bahasa Batak Toba | Kamus Digital | C++17, Red-Black Tree, Vanilla JS | https://github.com/anindyariza/kamus-bahasa-batak-toba | `public/assets/kamusbahsabataktoba.jpg` |
-| `03` | Bomberman Pathfinding | Simulasi Pathfinding | Python, FastAPI, HTML5 Canvas | https://github.com/anindyariza/Bomberman-Pathfinding | `public/assets/bomberman.jpg` |
+| Indeks | Proyek | Kategori | Tag | Repositori | Situs | Tangkapan layar |
+| --- | --- | --- | --- | --- | --- | --- |
+| `01` | PrabroroOS | Sistem Operasi Mini | x86 32-bit, QEMU, Shell CLI | https://github.com/anindyariza/PrabroroOS | - | `public/assets/prabroroos.png` |
+| `02` | Kamus Bahasa Batak Toba | Kamus Digital | C++17, Red-Black Tree, Vanilla JS | https://github.com/anindyariza/kamus-bahasa-batak-toba | https://kamus-bahasa-batak-toba.vercel.app/ | `public/assets/kamusbahsabataktoba.jpg` |
+| `03` | Bomberman Pathfinding | Simulasi Pathfinding | Python, FastAPI, HTML5 Canvas | https://github.com/anindyariza/Bomberman-Pathfinding | - | `public/assets/bomberman.jpg` |
 
   * **Responsif & Aksesibilitas:** Kartu proyek tidak menyebabkan overflow horizontal pada lebar 320–1440px; judul dan deskripsi membungkus normal, tag membungkus ke baris berikutnya, dan footer tetap di dasar kartu. Animasi *reveal* memakai `revealContainer`/`revealItem` dengan `MotionConfig reducedMotion="user"`.
 

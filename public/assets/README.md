@@ -23,12 +23,16 @@ Videografi pada bagian `#keahlian`. Setiap kartu membuka repositori GitHub
 proyek terkait di tab baru. Data judul, deskripsi, tag, tautan, dan teks
 alternatif diatur di `PROGRAMMING_PROJECTS` pada `src/data/portfolioData.js`.
 
-| Nama file               | Proyek                    | Repositori GitHub                                       | Ukuran gambar |
-| ----------------------- | ------------------------- | ------------------------------------------------------- | ------------- |
-| `prabroroos.png`        | PrabroroOS                | https://github.com/anindyariza/PrabroroOS               | 1917×1040 px  |
-| `kamusbahsabataktoba.jpg` | Kamus Bahasa Batak Toba | https://github.com/anindyariza/kamus-bahasa-batak-toba  | 1765×972 px   |
-| `bomberman.jpg`         | Bomberman Pathfinding     | https://github.com/anindyariza/Bomberman-Pathfinding    | 1843×977 px   |
+| Nama file               | Proyek                    | Repositori GitHub                                       | Situs langsung                                  | Ukuran gambar |
+| ----------------------- | ------------------------- | ------------------------------------------------------- | ----------------------------------------------- | ------------- |
+| `prabroroos.png`        | PrabroroOS                | https://github.com/anindyariza/PrabroroOS               | -                                               | 1917×1040 px  |
+| `kamusbahsabataktoba.jpg` | Kamus Bahasa Batak Toba | https://github.com/anindyariza/kamus-bahasa-batak-toba  | https://kamus-bahasa-batak-toba.vercel.app/     | 1765×972 px   |
+| `bomberman.jpg`         | Bomberman Pathfinding     | https://github.com/anindyariza/Bomberman-Pathfinding    | -                                               | 1843×977 px   |
 
+- Kartu Kamus Bahasa Batak Toba memiliki field `siteUrl` sehingga menampilkan
+  tombol `BUKA SITUS` di bawah tag teknologi. Tombol ini membuka situs live di
+  tab baru, sedangkan klik di area kartu lainnya tetap membuka repositori
+  GitHub.
 - Tangkapan layar tampil dalam rasio 16:9 (`object-cover object-top`), jadi
   gunakan gambar landscape sekitar 16:9 dengan bagian penting tidak terlalu
   dekat ke tepi bawah.
