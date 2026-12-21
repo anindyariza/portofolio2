@@ -162,7 +162,7 @@ export const PROGRAMMING_PROJECTS = {
 };
 
 // Metadata kurasi untuk slot album fotografi. File dibaca otomatis dari
-// public/assets/alfg01.jpg–alfg32.jpg; slot tanpa metadata memakai teks default.
+// public/assets/alfg01.jpg–alfg36.jpg; slot tanpa metadata memakai teks default.
 export const ALBUM_PHOTO_META = {
   alfg01: {
     title: 'Architectural & Candid Portrait',
@@ -451,6 +451,42 @@ export const ALBUM_PHOTO_META = {
     alt: 'Dua orang bersepeda di jembatan kayu di atas danau saat kabut pagi',
     width: 1600,
     height: 900,
+  },
+  alfg33: {
+    title: 'Senja di Rumah Panggung',
+    category: 'Lanskap & Pantai',
+    description:
+      'Matahari terbenam di balik bangunan panggung kayu di tepi pantai, memperlihatkan kereta perahu di atas pasir, deretan lampu hias, dan ombak kecil yang mendekati bibir pantai.',
+    alt: 'Bangunan panggung kayu di tepi pantai saat matahari terbenam dengan kereta perahu di pasir dan lampu hias',
+    width: 1600,
+    height: 1200,
+  },
+  alfg34: {
+    title: 'Pastel Sky at Dusk',
+    category: 'Lanskap & Pantai',
+    description:
+      'Awan tipis memenuhi langit senja dengan gradasi ungu kebiruan, jingga, dan merah muda yang lembut.',
+    alt: 'Langit senja dengan awan tipis berwarna ungu kebiruan, jingga, dan merah muda lembut',
+    width: 1600,
+    height: 1200,
+  },
+  alfg35: {
+    title: 'Lampu Hias di Langit Senja',
+    category: 'Lanskap & Pantai',
+    description:
+      'Deretan lampu hias menggantung pada kabel yang membentang diagonal di langit senja, dari biru gelap di kiri atas hingga cahaya keemasan di ufuk.',
+    alt: 'Deretan lampu hias menggantung pada kabel di langit senja dengan gradasi biru gelap ke keemasan',
+    width: 1600,
+    height: 1200,
+  },
+  alfg36: {
+    title: 'Ombak Tenang di Tepi Pantai',
+    category: 'Lanskap & Pantai',
+    description:
+      'Ombak kecil menyapu pasir pantai di bawah langit biru pucat, dengan siluet kapal dan pulau kecil di garis cakrawala.',
+    alt: 'Ombak kecil menyapu pasir pantai dengan siluet kapal dan pulau di garis cakrawala',
+    width: 1600,
+    height: 1200,
   },
 };
 

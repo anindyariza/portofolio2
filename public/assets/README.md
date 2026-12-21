@@ -41,7 +41,7 @@ alternatif diatur di `PROGRAMMING_PROJECTS` pada `src/data/portfolioData.js`.
 
 ## Album Fotografi (`/album/fotografi`)
 
-Halaman album membaca file `alfg01`–`alfg32` di folder ini secara otomatis
+Halaman album membaca file `alfg01`–`alfg36` di folder ini secara otomatis
 saat build. Beranda tidak lagi memiliki section galeri fotografi; seluruh karya
 foto ditampilkan di halaman album.
 
@@ -79,11 +79,15 @@ foto ditampilkan di halaman album.
 | `alfg30` | `alfg30.jpg`  | Misty Morning by the Boat       |
 | `alfg31` | `alfg31.jpg`  | Night at Miko Cafe              |
 | `alfg32` | `alfg32.jpg`  | Morning Ride on the Boardwalk   |
+| `alfg33` | `alfg33.jpg`  | Senja di Rumah Panggung         |
+| `alfg34` | `alfg34.jpg`  | Pastel Sky at Dusk              |
+| `alfg35` | `alfg35.jpg`  | Lampu Hias di Langit Senja      |
+| `alfg36` | `alfg36.jpg`  | Ombak Tenang di Tepi Pantai     |
 
 - Untuk menambah karya ke album, cukup salin file ke folder ini dengan nama
-  `alfg33.jpg` dan seterusnya (format `.jpg`, `.jpeg`, `.png`, atau `.webp`).
+  `alfg37.jpg` dan seterusnya (format `.jpg`, `.jpeg`, `.png`, atau `.webp`).
   Slot yang belum ada tidak akan ditampilkan.
-- Kapasitas album saat ini dibatasi sampai slot `alfg32` di `vite.config.js`.
+- Kapasitas album saat ini dibatasi sampai slot `alfg36` di `vite.config.js`.
   Perluas batas tersebut bila menambah slot baru.
 - Judul, kategori, deskripsi, dan teks alternatif untuk slot baru otomatis
   memakai teks default. Ubah `ALBUM_PHOTO_META` di `src/data/portfolioData.js`

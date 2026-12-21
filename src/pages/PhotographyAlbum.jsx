@@ -109,7 +109,7 @@ export function PhotographyAlbum() {
   const photoMeta = [
     { label: 'Karya', value: `${PHOTO_WORKS.length} foto` },
     { label: 'Kategori', value: `${PHOTO_CATEGORY_COUNT} kategori` },
-    { label: 'Slot Album', value: 'alfg01–alfg32' },
+    { label: 'Slot Album', value: 'alfg01–alfg36' },
   ];
 
   return (
