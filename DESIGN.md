@@ -108,7 +108,7 @@ Gunakan kombinasi font modern *sans-serif* yang tegas untuk judul dan bersih unt
 | Indeks | Proyek | Kategori | Tag | Repositori | Situs | Tangkapan layar |
 | --- | --- | --- | --- | --- | --- | --- |
 | `01` | PrabroroOS | Sistem Operasi Mini | x86 32-bit, QEMU, Shell CLI | https://github.com/anindyariza/PrabroroOS | - | `public/assets/prabroroos.png` |
-| `02` | Kamus Bahasa Batak Toba | Kamus Digital | C++17, Red-Black Tree, Vanilla JS | https://github.com/anindyariza/kamus-bahasa-batak-toba | https://kamus-bahasa-batak-toba.vercel.app/ | `public/assets/kamusbahsabataktoba.jpg` |
+| `02` | Kamus Bahasa Batak Toba | Kamus Digital | C++17, Red-Black Tree, Vanilla JS | https://github.com/anindyariza/kamus-bahasa-batak-toba | https://kamus-bahasa-batak-toba.vercel.app/ | `public/assets/kamus-bahasa-batak-toba.png` |
 | `03` | Bomberman Pathfinding | Simulasi Pathfinding | Python, FastAPI, HTML5 Canvas | https://github.com/anindyariza/Bomberman-Pathfinding | - | `public/assets/bomberman.jpg` |
 
   * **Responsif & Aksesibilitas:** Kartu proyek tidak menyebabkan overflow horizontal pada lebar 320–1440px; judul dan deskripsi membungkus normal, tag membungkus ke baris berikutnya, dan footer tetap di dasar kartu. Animasi *reveal* memakai `revealContainer`/`revealItem` dengan `MotionConfig reducedMotion="user"`.

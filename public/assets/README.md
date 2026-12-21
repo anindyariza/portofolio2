@@ -26,7 +26,7 @@ alternatif diatur di `PROGRAMMING_PROJECTS` pada `src/data/portfolioData.js`.
 | Nama file               | Proyek                    | Repositori GitHub                                       | Situs langsung                                  | Ukuran gambar |
 | ----------------------- | ------------------------- | ------------------------------------------------------- | ----------------------------------------------- | ------------- |
 | `prabroroos.png`        | PrabroroOS                | https://github.com/anindyariza/PrabroroOS               | -                                               | 1917×1040 px  |
-| `kamusbahsabataktoba.jpg` | Kamus Bahasa Batak Toba | https://github.com/anindyariza/kamus-bahasa-batak-toba  | https://kamus-bahasa-batak-toba.vercel.app/     | 1765×972 px   |
+| `kamus-bahasa-batak-toba.png` | Kamus Bahasa Batak Toba | https://github.com/anindyariza/kamus-bahasa-batak-toba  | https://kamus-bahasa-batak-toba.vercel.app/     | 1912×1075 px   |
 | `bomberman.jpg`         | Bomberman Pathfinding     | https://github.com/anindyariza/Bomberman-Pathfinding    | -                                               | 1843×977 px   |
 
 - Kartu Kamus Bahasa Batak Toba memiliki field `siteUrl` sehingga menampilkan

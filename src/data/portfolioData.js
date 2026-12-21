@@ -137,11 +137,11 @@ export const PROGRAMMING_PROJECTS = {
       tags: ['C++17', 'Red-Black Tree', 'Vanilla JS'],
       repoUrl: 'https://github.com/anindyariza/kamus-bahasa-batak-toba',
       siteUrl: 'https://kamus-bahasa-batak-toba.vercel.app/',
-      screenshot: asset('kamusbahsabataktoba.jpg'),
+      screenshot: asset('kamus-bahasa-batak-toba.png'),
       screenshotAlt:
-        'Tangkapan layar halaman Kamus Batak Toba dengan kolom pencarian kata "horas" dan tombol saran kata',
-      screenshotWidth: 1765,
-      screenshotHeight: 972,
+        'Tangkapan layar halaman utama Kamus Batak Toba dengan judul Kamus Batak Toba, ilustrasi buku, statistik lema, dan formulir pencarian dua arah',
+      screenshotWidth: 1912,
+      screenshotHeight: 1075,
     },
     {
       id: 'bomberman-pathfinding',
